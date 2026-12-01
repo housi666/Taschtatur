@@ -1,4 +1,4 @@
-// Taschtatur v0.1.6.0 · Build 16 · 2026-12-01
+// Taschtatur v0.1.6.3 · Build 19 · 2026-12-02
 package ch.housi.taschtatur;
 
 /** Inhalt des Tipps-Fensters (P19: Kategorien, zuerst Allgemein). */
@@ -13,7 +13,8 @@ public final class Tipps {
             { // Allgemein
                     {"✕", "Was du tippst, bleibt hier", "Taschtatur sendet nichts von dem, was du tippst. Internet braucht sie nur, um auf Knopfdruck bei GitHub nach Updates zu suchen."},
                     {"✦", "Ohne Werbung, ohne Konto", "Keine Anzeigen, keine Anmeldung, keine Daten an Dritte."},
-                    {"↻", "Updates", "Einstellungen → Update → «Nach Updates suchen». Laden, Prüfsumme kontrollieren, installieren – deine Einstellungen bleiben."},
+                    {"↻", "Updates", "Einstellungen → Update → «Nach Updates suchen». Quelle ist das neueste Release auf github.com/housi666/Taschtatur. Nie automatisch laden oder installieren; vor dem Installieren wird die Prüfsumme (SHA-256) kontrolliert. «Automatisch prüfen» sucht beim Öffnen der App. Deine Einstellungen bleiben."},
+                    {"⚠", "Erstes Update", "Android fragt einmal, ob Taschtatur Apps installieren darf («Installieren erlauben»). Google Play Protect kennt die App nicht und empfiehlt einen Scan – «Scan app» ist der sichere Weg."},
                     {"◎", "Mit KI erstellt", "Taschtatur ist von Housi, programmiert mit Claude (KI)."},
                     {"Aa", "Schriften", "Logo-Schrift: Hypik von Matt Cole Wilson, https://mattcolewilson.com/resources. Text: Inter (rsms.me/inter), SIL Open Font License 1.1."},
             },
@@ -32,9 +33,10 @@ public final class Tipps {
                     {"→", "Pfeilreihe", "Tab und Pfeiltasten bewegen die Schreibmarke. Gedrückt halten wiederholt."},
             },
             { // Design
-                    {"◐", "Vorlagen", "Eine Vorlage antippen setzt alle Farben auf einmal. Danach kannst du einzelne Farben weiter anpassen."},
+                    {"◐", "Vorlagen", "Eine Vorlage antippen setzt alle Farben auf einmal. Danach kannst du einzelne Farben weiter anpassen. Die Live-Vorschau zeigt alles sofort, du kannst darauf tippen."},
+                    {"▣", "Akzent, Hintergrund, Tasten", "Akzent = Schrift, Tastenrand und Leuchten. Hintergrund = Fläche hinter den Tasten. Tasten = Farbe der Tastenflächen."},
                     {"≋", "Verläufe", "Akzent und Hintergrund können einfarbig sein oder ein Verlauf aus 2 bis 5 Farben. Unter «Eigener Verlauf» Farben antippen, mit + und − mehr oder weniger Farben."},
-                    {"»", "Bewegung", "Langsam, Mittel oder Schnell lässt die Verläufe über die Tastatur fliessen. Läuft nur, solange die Tastatur sichtbar ist."},
+                    {"»", "Bewegung", "Langsam, Mittel oder Schnell lässt die Verläufe über die Tastatur fliessen. Wirkt nur bei Verläufen (mehr als eine Farbe) und läuft nur, solange die Tastatur sichtbar ist."},
                     {"#", "Eigene Farbe", "Im Farbfeld ziehen, darunter den Farbton wählen, oder einen Hex-Code eingeben (z. B. #FF2BD6)."},
             },
             { // Ton & Vibration
@@ -45,7 +47,7 @@ public final class Tipps {
             { // Einrichten
                     {"1", "Einschalten", "Einstellungen → Allgemeine Verwaltung → Tastaturliste und Standard → Taschtatur einschalten."},
                     {"2", "Als Standard", "In der App «Als Standard wählen» drücken und Taschtatur antippen."},
-                    {"!", "Die Warnung von Android", "Android warnt bei jeder fremden Tastatur, sie könnte Eingaben sammeln. Taschtatur kann ohne Internet nichts senden."},
+                    {"!", "Die Warnung von Android", "Android warnt bei jeder fremden Tastatur, sie könnte Eingaben sammeln. Taschtatur sendet nichts von dem, was du tippst; Internet braucht sie nur für die Update-Prüfung bei GitHub."},
             },
     };
 }

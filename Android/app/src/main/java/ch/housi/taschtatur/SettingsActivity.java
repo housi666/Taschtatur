@@ -1,4 +1,4 @@
-// Taschtatur v0.1.6.0 · Build 16 · 2026-12-01
+// Taschtatur v0.1.6.3 · Build 19 · 2026-12-02
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -66,7 +66,7 @@ public class SettingsActivity extends Activity {
         blp.leftMargin = px(2);
         kopf.addView(badge, blp);
         col.addView(kopf);
-        col.addView(text("Eigene Tastatur – ohne Werbung, ohne Konto. Was du tippst, bleibt auf dem Handy.", 14, C_GEDAEMPFT, false));
+        // Erklaerungen stehen im Tipps-Fenster (Entscheid Housi 02.12.2026), hier nur Bedienelemente
 
         // Einrichten
         abschnitt(col, "Einrichten");
@@ -75,10 +75,6 @@ public class SettingsActivity extends Activity {
         col.addView(status);
         GlanzKnopf ein = knopf(col, "1. Taschtatur einschalten", F_EINRICHTEN);
         ein.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)));
-        col.addView(text("Samsung: Einstellungen → Allgemeine Verwaltung → Tastaturliste und Standard → "
-                + "Taschtatur einschalten. Die Warnung von Android betrifft jede fremde Tastatur; "
-                + "Taschtatur sendet nichts von dem, was du tippst. Internet braucht sie nur für die "
-                + "Update-Prüfung bei GitHub.", 13, C_GEDAEMPFT, false));
         GlanzKnopf std = knopf(col, "2. Als Standard wählen", F_STANDARD);
         std.setOnClickListener(v -> {
             InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -112,10 +108,6 @@ public class SettingsActivity extends Activity {
         LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(-1, -2);
         hlp.topMargin = px(10);
         col.addView(handy, hlp);
-        TextView folgt = text("Die Tastaturhöhe folgt in einer nächsten Version.", 13, C_GEDAEMPFT, false);
-        LinearLayout.LayoutParams folp = new LinearLayout.LayoutParams(-1, -2);
-        folp.topMargin = px(10);
-        col.addView(folgt, folp);
 
         // Update (P29)
         abschnitt(col, "Update");
@@ -194,12 +186,9 @@ public class SettingsActivity extends Activity {
         updateKnoepfe = new LinearLayout(this);
         updateKnoepfe.setOrientation(LinearLayout.VERTICAL);
         col.addView(updateKnoepfe, new LinearLayout.LayoutParams(-1, -2));
-        segment(col, "Automatisch prüfen (beim Öffnen der App)", new String[]{"Aus", "Ein"}, new float[]{1f, 1f},
+        segment(col, "Automatisch prüfen", new String[]{"Aus", "Ein"}, new float[]{1f, 1f},
                 new int[]{0, 1}, Prefs.get(this).getBoolean(K_UPDATE_AUTO, false) ? 1 : 0,
                 w -> Prefs.get(this).edit().putBoolean(K_UPDATE_AUTO, w == 1).apply());
-        col.addView(text("Quelle: github.com/" + Updater.REPO + " (neuestes Release). Es wird nie automatisch "
-                + "geladen oder installiert. Nach dem Laden wird die Prüfsumme (SHA-256) kontrolliert.",
-                12, C_GEDAEMPFT, false));
     }
 
     private void zeigeUpdate() {
@@ -352,7 +341,6 @@ public class SettingsActivity extends Activity {
 
     private void baueDesign(LinearLayout col) {
         design = Design.laden(this);
-        col.addView(text("Live-Vorschau – du kannst darauf tippen.", 13, C_GEDAEMPFT, false));
         vorschau = new KeyboardView(this);
         vorschau.setDesign(design.kopie());
         vorschau.setTastenVorschau(Prefs.vorschau(this));
@@ -400,17 +388,17 @@ public class SettingsActivity extends Activity {
         designTeil.addView(hs, hlp);
 
         // Einzelne Farben
-        farbZeile("Akzent", "Schrift, Tastenrand, Leuchten", design.akzent, () ->
+        farbZeile("Akzent", design.akzent, () ->
                 Fenster.verlaufWahl(this, "Akzent", Design.AKZENTE, design.akzent, f -> {
                     design.akzent = f;
                     setzeDesign(design);
                 }));
-        farbZeile("Hintergrund", "Fläche hinter den Tasten", design.hintergrund, () ->
+        farbZeile("Hintergrund", design.hintergrund, () ->
                 Fenster.verlaufWahl(this, "Hintergrund", Design.HINTERGRUENDE, design.hintergrund, f -> {
                     design.hintergrund = f;
                     setzeDesign(design);
                 }));
-        farbZeile("Tasten", "Farbe der Tastenflächen", new int[]{design.taste}, () ->
+        farbZeile("Tasten", new int[]{design.taste}, () ->
                 Fenster.farbwahl(this, "Tasten", design.taste, c -> {
                     design.taste = c;
                     setzeDesign(design);
@@ -435,17 +423,14 @@ public class SettingsActivity extends Activity {
                     design.bewegung = w;
                     speichereDesign();
                 });
-        designTeil.addView(text("Bewegung wirkt bei Verläufen (mehr als eine Farbe). Sie läuft nur, solange die "
-                + "Tastatur sichtbar ist.", 13, C_GEDAEMPFT, false));
     }
 
-    private void farbZeile(String titel, String unter, int[] farben, Runnable klick) {
+    private void farbZeile(String titel, int[] farben, Runnable klick) {
         LinearLayout z = new LinearLayout(this);
         z.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout txt = new LinearLayout(this);
         txt.setOrientation(LinearLayout.VERTICAL);
         txt.addView(text(titel, 15, C_TEXT, true));
-        txt.addView(text(unter, 12, C_GEDAEMPFT, false));
         z.addView(txt, new LinearLayout.LayoutParams(0, -2, 1f));
         Muster m = new Muster(this, farben).hoehe(40);
         m.setOnClickListener(x -> klick.run());

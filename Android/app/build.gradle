@@ -11,8 +11,8 @@ android {
         applicationId "ch.housi.taschtatur"
         minSdk 26
         targetSdk 34
-        versionCode 18             // = Build-Nummer (setzt bauen.ps1 aus Version.java)
-        versionName "0.1.6.2"     // = Version (setzt bauen.ps1 aus Version.java)
+        versionCode 19             // = Build-Nummer (setzt bauen.ps1 aus Version.java)
+        versionName "0.1.6.3"     // = Version (setzt bauen.ps1 aus Version.java)
     }
 
     buildTypes {

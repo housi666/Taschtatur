@@ -1,8 +1,15 @@
-Taschtatur v0.1.6.2 · Build 18 · 2026-12-01
+Taschtatur v0.1.6.3 · Build 19 · 2026-12-02
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.1.6.3 · Build 19 · 02.12.2026 --:--
+- besser: Einstellungs-App ohne Erklärtexte (Untertitel, Samsung-Hinweis, Update-Quelle,
+  Live-Vorschau-Hinweis, Bewegungs-Hinweis, «Tastaturhöhe folgt»); Erklärungen stehen im Tipps-Fenster
+  (Entscheid Housi). Statusanzeigen und Fusszeile bleiben.
+- besser: Tipps ergänzt: erstes Update (Erlaubnis, Play Protect), Akzent/Hintergrund/Tasten,
+  Live-Vorschau, Bewegung nur bei Verläufen, Update-Quelle und Prüfsumme
 
 v0.1.6.2 · Build 18 · 01.12.2026 --:--
 - intern: Taschtatur ist online: öffentliches Repo github.com/housi666/Taschtatur,

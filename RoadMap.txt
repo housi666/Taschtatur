@@ -1,4 +1,4 @@
-Taschtatur v0.1.6.2 · Build 18 · 2026-12-01 · Pre-Alpha
+Taschtatur v0.1.6.3 · Build 19 · 2026-12-02 · Pre-Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -142,6 +142,7 @@ Gross:
 - 01.12.2026 Pre-Alpha v0.1.1.0: Grundtastatur, Einstellungs-App (Gerüst), bauen.bat, erste APK
 Mittel:
 Klein:
+- 02.12.2026 v0.1.6.3: Erklärtexte aus der Einstellungs-App in die Tipps verschoben (Housi)
 - 01.12.2026 Alte APKs (Build 7–13) aus teilen\ in den Papierkorb, nur neueste bleibt (Abweichung E15, Housi)
 - 01.12.2026 v0.1.5.1: bauen.bat räumt alte APKs automatisch in den Papierkorb
 - 01.12.2026 v0.1.3.1: Langdruck wie alte Tastatur (Screenshots): Punkt-Raster 3 x 7, a → ä à á â ã å æ ą, Ziffern auf q–p
