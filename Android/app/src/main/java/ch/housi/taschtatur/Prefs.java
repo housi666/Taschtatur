@@ -12,6 +12,9 @@ public final class Prefs {
     public static final String TON = "ton_modus";
     public static final String VIBRATION = "vibration_modus";
     public static final String PFEILREIHE = "pfeilreihe";
+    public static final String VORSCHAU = "tastenvorschau";
+
+    public static boolean vorschau(Context c) { return get(c).getBoolean(VORSCHAU, true); }
 
     /** Modus fuer Ton und Vibration. */
     public static final int WIE_HANDY = 0, EIN = 1, AUS = 2;

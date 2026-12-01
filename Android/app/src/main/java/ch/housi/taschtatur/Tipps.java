@@ -22,6 +22,7 @@ public final class Tipps {
                     {"⇧", "Grossbuchstaben", "Umschalttaste einmal: nächster Buchstabe gross. Zweimal schnell: Feststelltaste (Strich unter dem Pfeil)."},
                     {"Aa", "Satzanfang", "Am Satzanfang schaltet Taschtatur selbst auf gross, wenn das Textfeld das wünscht."},
                     {"⌫", "Löschen", "Löschen-Taste halten: löscht fortlaufend, bis du loslässt."},
+                    {"f", "Tastenvorschau", "Beim Tippen erscheint die gedrückte Taste gross über dem Finger. Ein/Aus unter Einstellungen → Design."},
                     {"↵", "Enter", "Die Enter-Taste zeigt, was das Feld macht: Senden, Suchen, Weiter, Fertig oder neue Zeile."},
                     {"123", "Zahlen und Symbole", "«123?» öffnet die Symbolseite 1/3, die Seitentaste blättert zu 2/3 und 3/3 (Reiter Σ ❖ $ Xₙ Ñ Ⓝ). «1234» öffnet den grossen Zahlenblock. «ABC» führt zurück. Zahlen- und Telefonfelder öffnen direkt den Zahlenblock."},
                     {"😊", "Emojis", "Smiley-Taste öffnet die Emojis. Oben die Kategorien, das Raster lässt sich scrollen. Zuletzt benutzte Emojis stehen unter der Uhr."},

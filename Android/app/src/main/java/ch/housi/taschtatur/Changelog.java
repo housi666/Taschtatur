@@ -1,4 +1,4 @@
-// Taschtatur v0.1.6.0 · Build 16 · 2026-12-01
+// Taschtatur v0.1.6.1 · Build 17 · 2026-12-01
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,8 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.1.6.1", "17", "01.12.2026", "Pre-Alpha",
+                    "neu|Tastenvorschau: die gedrückte Taste erscheint gross über dem Finger (Ein/Aus unter Design)"},
             {"0.1.6.0", "16", "01.12.2026", "Pre-Alpha",
                     "neu|Update-Funktion: Einstellungen → Update → «Nach Updates suchen»",
                     "neu|Download mit Fortschritt und Abbruch, Prüfsumme SHA-256, dann installieren",

@@ -108,6 +108,7 @@ public class KeyboardView extends View {
     private Key[] pfeile;
     private boolean pfeilreihe = true;
     private boolean emojiGross = false;
+    private boolean tastenVorschau = true; // gedrueckte Taste gross ueber dem Finger anzeigen
     private int modus = M_ABC;
     private int s3Reiter = 0;
 
@@ -660,6 +661,12 @@ public class KeyboardView extends View {
             for (Key k : row) drawLabel(c, k);
         }
         if (modus == M_EMOJI) drawEmoji(c, rad);
+        if (tastenVorschau && popupKey == null) {
+            for (int i = 0; i < ptrs.size(); i++) {
+                Key k = ptrs.valueAt(i).key;
+                if (k.type == K_CHAR) drawVorschau(c, k, rad);
+            }
+        }
         if (popupKey != null) drawPopup(c, rad);
     }
 
@@ -978,6 +985,34 @@ public class KeyboardView extends View {
         path.lineTo(cx - s * 1.1f, cy + s * 0.3f);
         path.lineTo(cx - s * 0.5f, cy + s * 0.9f);
         c.drawPath(path, icon);
+    }
+
+    /** Tastenvorschau wie die alte Tastatur: grosse Taste ueber der gedrueckten, Zeichen doppelt so gross. */
+    private void drawVorschau(Canvas c, Key k, float rad) {
+        float w = Math.max(k.r.width() * 1.25f, 44 * dp);
+        float h = k.r.height() * 1.35f;
+        float l = Math.max(2 * dp, Math.min(getWidth() - 2 * dp - w, k.r.centerX() - w / 2f));
+        float t = Math.max(0, k.r.top - h - 3 * dp);
+        tmp.set(l, t, l + w, t + h);
+        fill.setColor(cPopup);
+        fill.setAlpha(250);
+        c.drawRoundRect(tmp, rad, rad, fill);
+        fill.setAlpha(255);
+        if (design.leuchten && Build.VERSION.SDK_INT >= 28) {
+            glow.setAlpha(200);
+            c.drawRoundRect(tmp, rad, rad, glow);
+        }
+        stroke.setAlpha(255);
+        c.drawRoundRect(tmp, rad, rad, stroke);
+        float alt = text.getTextSize();
+        text.setTextSize(alt * 1.6f);
+        drawCentered(c, display(k.label), tmp.centerX(), tmp.centerY(), text);
+        text.setTextSize(alt);
+    }
+
+    public void setTastenVorschau(boolean an) {
+        tastenVorschau = an;
+        invalidate();
     }
 
     private void drawPopup(Canvas c, float rad) {

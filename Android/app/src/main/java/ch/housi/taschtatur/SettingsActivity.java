@@ -355,6 +355,7 @@ public class SettingsActivity extends Activity {
         col.addView(text("Live-Vorschau – du kannst darauf tippen.", 13, C_GEDAEMPFT, false));
         vorschau = new KeyboardView(this);
         vorschau.setDesign(design.kopie());
+        vorschau.setTastenVorschau(Prefs.vorschau(this));
         LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(-1, -2);
         vlp.topMargin = px(8);
         col.addView(vorschau, vlp);
@@ -417,6 +418,11 @@ public class SettingsActivity extends Activity {
 
         View abstand = new View(this);
         designTeil.addView(abstand, new LinearLayout.LayoutParams(-1, px(8)));
+        segment(designTeil, "Gedrückte Taste gross anzeigen", new String[]{"Ein", "Aus"}, new float[]{1f, 1f},
+                new int[]{1, 0}, Prefs.vorschau(this) ? 1 : 0, w -> {
+                    Prefs.get(this).edit().putBoolean(Prefs.VORSCHAU, w == 1).apply();
+                    vorschau.setTastenVorschau(w == 1);
+                });
         segment(designTeil, "Leuchten", new String[]{"Ein", "Aus"}, new float[]{1f, 1f},
                 new int[]{1, 0}, design.leuchten ? 1 : 0, w -> {
                     design.leuchten = w == 1;

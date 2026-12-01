@@ -1,8 +1,13 @@
-Taschtatur v0.1.6.0 · Build 16 · 2026-12-01
+Taschtatur v0.1.6.1 · Build 17 · 2026-12-01
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.1.6.1 · Build 17 · 01.12.2026 --:--
+- neu: Tastenvorschau wie die alte Tastatur: die gedrückte Taste erscheint gross über dem Finger
+  (Zeichen 1.6-mal grösser, mit Leuchten); Ein/Aus unter Einstellungen → Design, Standard Ein
+- besser: Tipps mit Eintrag Tastenvorschau
 
 v0.1.6.0 · Build 16 · 01.12.2026 --:--
 - neu: Update-Funktion nach Regelwerk P29: Einstellungen → Update → «Nach Updates suchen»

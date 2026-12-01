@@ -1,4 +1,4 @@
-Taschtatur v0.1.6.0 · Build 16 · 2026-12-01 · Pre-Alpha
+Taschtatur v0.1.6.1 · Build 17 · 2026-12-01 · Pre-Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -65,6 +65,7 @@ BUCHSTABEN (QWERTZ Deutsch Schweiz, ohne ß – F4)
 [x] Umschalttaste: einmal = ein Grossbuchstabe, doppelt = Feststelltaste (C)
 [x] Grossschreibung am Satzanfang, wenn das Textfeld es wünscht (C)
 [x] Löschen-Taste wiederholt beim Halten (C)
+[x] Tastenvorschau: gedrückte Taste gross darüber, Ein/Aus (Housi, v0.1.6.1)
 [x] Enter passt sich dem Textfeld an (Senden, Suchen, Weiter, Fertig, Los) (C)
 
 SYMBOLSEITEN (1:1 wie alte Tastatur nach Housis Screenshots – F7, F11 erledigt v0.1.4.0)

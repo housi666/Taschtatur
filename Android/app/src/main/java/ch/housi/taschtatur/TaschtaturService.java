@@ -66,6 +66,7 @@ public class TaschtaturService extends InputMethodService implements KeyboardVie
             view.reset();
             view.setEnterLabel(enterLabel(info));
             view.setDesign(Design.laden(this));
+            view.setTastenVorschau(Prefs.vorschau(this));
             // Zahlen-, Telefon- und Datumsfelder starten mit dem Zahlenblock «1234»
             int klasse = info.inputType & InputType.TYPE_MASK_CLASS;
             boolean zahlen = klasse == InputType.TYPE_CLASS_NUMBER || klasse == InputType.TYPE_CLASS_PHONE
