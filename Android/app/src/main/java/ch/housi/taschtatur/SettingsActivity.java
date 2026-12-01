@@ -54,17 +54,16 @@ public class SettingsActivity extends Activity {
         // Kopf: Name + Phasen-Abzeichen
         LinearLayout kopf = new LinearLayout(this);
         kopf.setGravity(Gravity.CENTER_VERTICAL);
-        TextView titel = text("Taschtatur", 30, GlanzKnopf.AKZENT, true);
-        titel.setShadowLayer(px(8), 0, 0, GlanzKnopf.AKZENT);
-        titel.setPadding(px(12), px(8), px(12), px(8)); // Platz fuer das Leuchten, sonst kantig abgeschnitten
+        // Schriftzug TASCHTATUR (Hypik, Housi) mit Leuchten statt Text
+        Schriftzug titel = new Schriftzug(this, GlanzKnopf.AKZENT, 210);
         LinearLayout.LayoutParams tlp0 = new LinearLayout.LayoutParams(-2, -2);
-        tlp0.leftMargin = -px(12);
+        tlp0.leftMargin = -px(10);
         kopf.addView(titel, tlp0);
         TextView badge = text(Version.PHASE, 12, 0xFF0B0B10, true);
         badge.setBackground(new Glanz(badge, Glanz.VOLL, GlanzKnopf.AKZENT, 20));
         badge.setPadding(px(12), px(5), px(12), px(5));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
-        blp.leftMargin = px(12);
+        blp.leftMargin = px(2);
         kopf.addView(badge, blp);
         col.addView(kopf);
         col.addView(text("Eigene Tastatur – ohne Werbung, ohne Konto. Was du tippst, bleibt auf dem Handy.", 14, C_GEDAEMPFT, false));

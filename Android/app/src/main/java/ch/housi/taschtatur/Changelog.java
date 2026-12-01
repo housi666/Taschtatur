@@ -12,6 +12,7 @@ public final class Changelog {
                     "neu|Update-Funktion: Einstellungen → Update → «Nach Updates suchen»",
                     "neu|Download mit Fortschritt und Abbruch, Prüfsumme SHA-256, dann installieren",
                     "neu|Automatisch prüfen beim Öffnen der App (Standard: aus)",
+                    "besser|Housis Schriftzug TASCHTATUR als Titel und Monogramm TT als App-Symbol",
                     "intern|Taschtatur ist jetzt auf GitHub: github.com/housi666/Taschtatur",
                     "intern|Internet nur für die Update-Prüfung; was du tippst, verlässt das Handy nie"},
             {"0.1.5.1", "15", "01.12.2026", "Pre-Alpha",

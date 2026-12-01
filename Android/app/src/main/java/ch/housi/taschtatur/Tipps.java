@@ -15,6 +15,7 @@ public final class Tipps {
                     {"✦", "Ohne Werbung, ohne Konto", "Keine Anzeigen, keine Anmeldung, keine Daten an Dritte."},
                     {"↻", "Updates", "Einstellungen → Update → «Nach Updates suchen». Laden, Prüfsumme kontrollieren, installieren – deine Einstellungen bleiben."},
                     {"◎", "Mit KI erstellt", "Taschtatur ist von Housi, programmiert mit Claude (KI)."},
+                    {"Aa", "Schriften", "Logo-Schrift: Hypik von Matt Cole Wilson, https://mattcolewilson.com/resources. Text: Inter (rsms.me/inter), SIL Open Font License 1.1."},
             },
             { // Tippen
                     {"@", "Zusatzzeichen", "Taste lange drücken, Finger zur Seite ziehen, loslassen. Beispiele: q → @, e → € é è, n → ñ, ? → ! ¿ ¡."},

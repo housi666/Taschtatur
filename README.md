@@ -32,7 +32,8 @@ Veröffentlichen: `veroeffentlichen.bat` (Code auf GitHub und neues Release mit 
 
 ## Schriften
 
-Inter (rsms.me/inter), SIL Open Font License 1.1.
+- Logo-Schrift: Hypik von Matt Cole Wilson, https://mattcolewilson.com/resources (Schriftzug und App-Symbol als Grafik)
+- Text: Inter (rsms.me/inter), SIL Open Font License 1.1
 
 ## Support
 

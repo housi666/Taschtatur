@@ -11,6 +11,8 @@ v0.1.6.0 · Build 16 · 01.12.2026 --:--
   (Android fragt zur Bestätigung; beim ersten Mal «Unbekannte Apps installieren» erlauben)
 - neu: Automatisch prüfen beim Öffnen der App, Standard aus; nie automatisch laden oder installieren
 - besser: Texte zu Internet angepasst: Internet nur für die Update-Prüfung, Getipptes bleibt auf dem Handy
+- besser: Schriftzug TASCHTATUR (Hypik, Housi) als leuchtender Titel in der App,
+  Monogramm TT als App-Symbol (aus Icons\Taschtatur.svg); Quellenhinweis Hypik in Tipps und README (P59)
 - intern: Entscheid F8 aufgehoben (Housi): Berechtigungen INTERNET und REQUEST_INSTALL_PACKAGES
 - intern: öffentliches Repo housi666/Taschtatur, .gitignore, README.md, veroeffentlichen.bat
   (Code pushen und Release mit der APK erstellen)

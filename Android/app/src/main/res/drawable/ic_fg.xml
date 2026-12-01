@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Taschtatur v0.1.1.0 · Build 7 · 2026-12-01 · App-Symbol: Tastatur mit Neon-Rand (Vorschlag Claude) -->
+<!-- Taschtatur v0.1.6.0 · Build 16 · 2026-12-01 · App-Symbol: Monogramm TT in Hypik (Icons\Taschtatur.svg, Housi), Neon-Pink -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Gehaeuse -->
-    <path android:strokeColor="#FF2BD6" android:strokeWidth="2.6" android:fillColor="#00000000"
-        android:pathData="M30,38 L78,38 Q82,38 82,42 L82,66 Q82,70 78,70 L30,70 Q26,70 26,66 L26,42 Q26,38 30,38 Z" />
-    <!-- Tasten -->
-    <path android:fillColor="#FF2BD6"
-        android:pathData="M31,43h5v5h-5z M38.5,43h5v5h-5z M46,43h5v5h-5z M53.5,43h5v5h-5z M61,43h5v5h-5z M68.5,43h5v5h-5z
-            M34.75,51h5v5h-5z M42.25,51h5v5h-5z M49.75,51h5v5h-5z M57.25,51h5v5h-5z M64.75,51h5v5h-5z M72.25,51h5v5h-5z
-            M38,59h32v5h-32z" />
+    <!-- TT: Breite 27.80, Hoehe 7.36 (ab x 3.855, y 154.249) → 72 breit, mittig -->
+    <group android:scaleX="2.590" android:scaleY="2.590"
+        android:translateX="8.016" android:translateY="-355.03">
+        <path android:fillColor="#FF2BD6"
+            android:pathData="m 11.588373,154.24849 -1.047747,1.04775 h 2.444742 l -6.2970632,6.30764 h 3.5030722 l 4.900068,-4.90007 1.396995,-1.40757 h 1.756828 l 1.047747,-1.04775 z m 9.524972,0 -1.047746,1.04775 h 2.444742 l -6.297063,6.30764 h 3.503072 l 4.900068,-4.90007 1.396995,-1.40757 h 1.756828 l 1.047747,-1.04775 z" />
+    </group>
 </vector>
