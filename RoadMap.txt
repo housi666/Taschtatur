@@ -15,7 +15,7 @@ FAHRPLAN
 [x] Pre-Alpha: Werkzeugleiste und Pfeilreihe – v0.1.5.0 (01.12.2026)
 [ ] Pre-Alpha: Einstellungs-App (Höhe) – Farben seit v0.1.2.0, Ton und Vibration seit v0.1.1.0
 [x] Emoji-Seite (vorgezogen) – v0.1.3.0 (01.12.2026)
-[ ] Alpha: Feinschliff, Tests auf dem XCover7
+[ ] Alpha: Feinschliff, Tests auf dem XCover7 (u. a. ob Taschtatur nach einem Update Standard-Tastatur bleibt)
 [ ] Beta / Prerelease / Release 1.0.0
 
 ==================================================
@@ -132,6 +132,8 @@ ZUKUNFT
 ERLEDIGT
 ==================================================
 Gross:
+- 02.12.2026 Online: öffentliches Repo github.com/housi666/Taschtatur, Releases v0.1.6.1 · Build 17 und v0.1.6.2 · Build 18;
+  Update über die App im Emulator erfolgreich (Build 17 → 18, Einstellungen blieben erhalten)
 - 01.12.2026 v0.1.6.0: Update-Funktion (P29) und Veröffentlichung auf GitHub (F8 aufgehoben, Entscheid Housi)
 - 01.12.2026 v0.1.5.0: Werkzeugleiste, Pfeilreihe, Emoji-Favoriten, Emoji ganz aufklappen
 - 01.12.2026 v0.1.4.0: Symbolseiten 1/3–3/3 und Zahlenblock «1234» 1:1 wie alte Tastatur (F11)
