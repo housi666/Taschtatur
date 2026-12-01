@@ -1,8 +1,13 @@
-Taschtatur v0.1.6.1 · Build 17 · 2026-12-01
+Taschtatur v0.1.6.2 · Build 18 · 2026-12-01
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.1.6.2 · Build 18 · 01.12.2026 --:--
+- intern: Taschtatur ist online: öffentliches Repo github.com/housi666/Taschtatur,
+  erstes Release v0.1.6.1 · Build 17
+- intern: erstes Update über GitHub getestet (Build 17 → 18: prüfen, laden, Prüfsumme, installieren)
 
 v0.1.6.1 · Build 17 · 01.12.2026 --:--
 - neu: Tastenvorschau wie die alte Tastatur: die gedrückte Taste erscheint gross über dem Finger

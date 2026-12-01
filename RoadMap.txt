@@ -1,4 +1,4 @@
-Taschtatur v0.1.6.1 · Build 17 · 2026-12-01 · Pre-Alpha
+Taschtatur v0.1.6.2 · Build 18 · 2026-12-01 · Pre-Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
