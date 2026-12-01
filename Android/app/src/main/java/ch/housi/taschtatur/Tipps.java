@@ -1,0 +1,49 @@
+// Taschtatur v0.1.6.0 · Build 16 · 2026-12-01
+package ch.housi.taschtatur;
+
+/** Inhalt des Tipps-Fensters (P19: Kategorien, zuerst Allgemein). */
+public final class Tipps {
+
+    private Tipps() { }
+
+    public static final String[] KATEGORIEN = {"Allgemein", "Tippen", "Design", "Ton & Vibration", "Einrichten"};
+
+    /** Je Kategorie: Eintraege {Symbol, Titel, Text}. */
+    public static final String[][][] EINTRAEGE = {
+            { // Allgemein
+                    {"✕", "Was du tippst, bleibt hier", "Taschtatur sendet nichts von dem, was du tippst. Internet braucht sie nur, um auf Knopfdruck bei GitHub nach Updates zu suchen."},
+                    {"✦", "Ohne Werbung, ohne Konto", "Keine Anzeigen, keine Anmeldung, keine Daten an Dritte."},
+                    {"↻", "Updates", "Einstellungen → Update → «Nach Updates suchen». Laden, Prüfsumme kontrollieren, installieren – deine Einstellungen bleiben."},
+                    {"◎", "Mit KI erstellt", "Taschtatur ist von Housi, programmiert mit Claude (KI)."},
+            },
+            { // Tippen
+                    {"@", "Zusatzzeichen", "Taste lange drücken, Finger zur Seite ziehen, loslassen. Beispiele: q → @, e → € é è, n → ñ, ? → ! ¿ ¡."},
+                    {"⇧", "Grossbuchstaben", "Umschalttaste einmal: nächster Buchstabe gross. Zweimal schnell: Feststelltaste (Strich unter dem Pfeil)."},
+                    {"Aa", "Satzanfang", "Am Satzanfang schaltet Taschtatur selbst auf gross, wenn das Textfeld das wünscht."},
+                    {"⌫", "Löschen", "Löschen-Taste halten: löscht fortlaufend, bis du loslässt."},
+                    {"↵", "Enter", "Die Enter-Taste zeigt, was das Feld macht: Senden, Suchen, Weiter, Fertig oder neue Zeile."},
+                    {"123", "Zahlen und Symbole", "«123?» öffnet die Symbolseite 1/3, die Seitentaste blättert zu 2/3 und 3/3 (Reiter Σ ❖ $ Xₙ Ñ Ⓝ). «1234» öffnet den grossen Zahlenblock. «ABC» führt zurück. Zahlen- und Telefonfelder öffnen direkt den Zahlenblock."},
+                    {"😊", "Emojis", "Smiley-Taste öffnet die Emojis. Oben die Kategorien, das Raster lässt sich scrollen. Zuletzt benutzte Emojis stehen unter der Uhr."},
+                    {"⭐", "Emoji-Favoriten", "Emoji lange drücken: kommt zu den Favoriten (Stern oben in der Leiste). Nochmals lange drücken entfernt es."},
+                    {"⌃", "Emojis ganz aufklappen", "Doppelpfeil ganz rechts in der Emoji-Leiste: Die Emoji-Seite wird fast doppelt so hoch. Nochmals antippen klappt sie zu."},
+                    {"⚙", "Werkzeugleiste", "Oben: Kopieren, Einfügen, Ausschneiden, Alles markieren, Rückgängig, Einstellungen. Der Pfeil ganz rechts klappt die Pfeilreihe ein und aus."},
+                    {"→", "Pfeilreihe", "Tab und Pfeiltasten bewegen die Schreibmarke. Gedrückt halten wiederholt."},
+            },
+            { // Design
+                    {"◐", "Vorlagen", "Eine Vorlage antippen setzt alle Farben auf einmal. Danach kannst du einzelne Farben weiter anpassen."},
+                    {"≋", "Verläufe", "Akzent und Hintergrund können einfarbig sein oder ein Verlauf aus 2 bis 5 Farben. Unter «Eigener Verlauf» Farben antippen, mit + und − mehr oder weniger Farben."},
+                    {"»", "Bewegung", "Langsam, Mittel oder Schnell lässt die Verläufe über die Tastatur fliessen. Läuft nur, solange die Tastatur sichtbar ist."},
+                    {"#", "Eigene Farbe", "Im Farbfeld ziehen, darunter den Farbton wählen, oder einen Hex-Code eingeben (z. B. #FF2BD6)."},
+            },
+            { // Ton & Vibration
+                    {"♪", "Wie Handy", "Ton kommt nur, wenn unter Töne und Vibration → Systemtöne die Berührungstöne an sind und das Handy nicht auf Lautlos oder Vibrieren steht."},
+                    {"≈", "Vibration wie Handy", "Folgt «Vibration bei Berührung» unter Töne und Vibration → Systemvibration. Stärke wie bei Samsung eingestellt."},
+                    {"●", "Ein / Aus", "Ein: immer, egal was am Handy eingestellt ist. Aus: nie. Ton und Vibration sind unabhängig."},
+            },
+            { // Einrichten
+                    {"1", "Einschalten", "Einstellungen → Allgemeine Verwaltung → Tastaturliste und Standard → Taschtatur einschalten."},
+                    {"2", "Als Standard", "In der App «Als Standard wählen» drücken und Taschtatur antippen."},
+                    {"!", "Die Warnung von Android", "Android warnt bei jeder fremden Tastatur, sie könnte Eingaben sammeln. Taschtatur kann ohne Internet nichts senden."},
+            },
+    };
+}

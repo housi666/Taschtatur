@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Taschtatur v0.1.1.0 · Build 7 · 2026-12-01 -->
+<resources>
+    <string name="app_name">Taschtatur</string>
+    <string name="subtype_de_ch">Deutsch (Schweiz)</string>
+</resources>

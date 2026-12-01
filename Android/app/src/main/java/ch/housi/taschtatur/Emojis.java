@@ -1,0 +1,113 @@
+// Taschtatur v0.1.5.0 · Build 14 · 2026-12-01
+package ch.housi.taschtatur;
+
+import android.content.Context;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Eigene Emoji-Liste (Entscheid F9: keine Bibliothek). Dargestellt mit der Emoji-Schrift des Handys.
+ * Je Kategorie: Symbol fuer die Leiste und die Emojis, durch Leerzeichen getrennt.
+ */
+public final class Emojis {
+
+    private Emojis() { }
+
+    public static final String[] SYMBOLE = {"🕘", "⭐", "😀", "👋", "❤️", "🐶", "🍔", "🚗", "⚽", "💡", "✅", "🏁"};
+    public static final String[] NAMEN = {"Zuletzt", "Favoriten", "Smileys", "Gesten", "Herzen", "Tiere", "Essen", "Reisen",
+            "Aktivität", "Objekte", "Symbole", "Flaggen"};
+
+    private static final String[] LISTEN = {
+            "", // Zuletzt: aus den Einstellungen
+            "", // Favoriten: aus den Einstellungen
+            // Smileys
+            "😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 "
+                    + "🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 🤥 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 "
+                    + "🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 "
+                    + "💀 ☠️ 💩 🤡 👹 👺 👻 👽 👾 🤖 😺 😸 😹 😻 😼 😽 🙀 😿 😾 🙈 🙉 🙊",
+            // Gesten und Menschen
+            "👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 "
+                    + "🙏 ✍️ 💅 🤳 💪 🦾 🦵 🦶 👂 👃 🧠 👀 👁️ 👅 👄 💋 👶 🧒 👦 👧 🧑 👨 👩 🧓 👴 👵 🙋 🙅 🙆 🤷 "
+                    + "🤦 💁 🙇 🧑‍💻 🧑‍🎤 🧑‍🍳 🧑‍🔧 🧑‍🚒 👮 🕵️ 💂 👷 🤴 👸 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟 💃 🕺 👯 🧘 🏃 🚶",
+            // Herzen und Gefuehle
+            "❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ❤️‍🔥 ❤️‍🩹 💌 💋 💯 💢 💥 💫 💦 💨 🕳️ "
+                    + "💬 🗨️ 💭 💤 🔥 ✨ 🌟 ⭐ 🎉 🎊",
+            // Tiere und Natur
+            "🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🐛 🦋 "
+                    + "🐌 🐞 🐜 🕷️ 🦂 🐢 🐍 🦎 🐙 🦑 🦐 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🐘 🦛 🦏 🐪 🦒 🦘 "
+                    + "🐄 🐎 🐖 🐏 🐑 🐐 🦌 🐕 🐈 🐓 🦃 🦚 🦜 🦢 🐇 🦝 🦔 🌵 🎄 🌲 🌳 🌴 🌱 🌿 ☘️ 🍀 🍁 🍂 🍃 🌷 "
+                    + "🌹 🥀 🌺 🌸 🌼 🌻 🌞 🌝 🌚 🌙 ⭐ 🌈 ☀️ ⛅ ☁️ 🌧️ ⛈️ 🌩️ ❄️ ☃️ ⛄ 🌊 💧 🌍",
+            // Essen und Trinken
+            "🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🌽 🥕 🧄 🧅 🥔 🍠 "
+                    + "🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🌮 🌯 🥗 🍝 🍜 🍲 🍛 🍣 🍱 🥟 "
+                    + "🍤 🍙 🍚 🍘 🍥 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🥛 ☕ 🍵 🧃 🥤 🍺 🍻 🥂 🍷 "
+                    + "🥃 🍸 🍹 🍾 🧊 🥄 🍴 🍽️",
+            // Reisen und Orte
+            "🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🛵 🏍️ 🚲 🛴 🚨 🚔 🚍 🚘 🚖 🚡 🚠 🚟 🚃 🚋 🚞 🚝 "
+                    + "🚄 🚅 🚈 🚂 🚆 🚇 🚊 🚉 ✈️ 🛫 🛬 🛩️ 💺 🚁 🚀 🛸 ⛵ 🚤 🛥️ 🛳️ ⛴️ 🚢 ⚓ ⛽ 🚧 🚦 🚥 🗺️ 🗿 🗽 "
+                    + "🏰 🏯 🏟️ 🎡 🎢 🎠 ⛲ ⛱️ 🏖️ 🏝️ 🏜️ 🌋 ⛰️ 🏔️ 🗻 🏕️ ⛺ 🏠 🏡 🏘️ 🏢 🏬 🏣 🏥 🏦 🏨 🏪 🏫 ⛪ 🕌",
+            // Aktivitaeten
+            "⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🏓 🏸 🏒 🏑 🥍 🏏 ⛳ 🏹 🎣 🥊 🥋 🎽 🛹 🛼 ⛸️ 🥌 🎿 ⛷️ 🏂 🏋️ "
+                    + "🤸 ⛹️ 🤺 🤾 🏌️ 🏇 🧗 🚴 🚵 🏊 🤽 🚣 🏄 🏆 🥇 🥈 🥉 🏅 🎖️ 🎗️ 🎫 🎟️ 🎪 🎭 🎨 🎬 🎤 🎧 🎼 🎹 "
+                    + "🥁 🎷 🎺 🎸 🪕 🎻 🎲 ♟️ 🎯 🎳 🎮 🕹️ 🎰 🧩",
+            // Objekte
+            "💡 🔦 🕯️ 📱 💻 ⌨️ 🖥️ 🖨️ 🖱️ 💽 💾 💿 📀 📷 📸 📹 🎥 📞 ☎️ 📺 📻 🎙️ ⏰ ⏱️ ⌛ ⏳ 📡 🔋 🔌 💸 "
+                    + "💵 💶 💷 💰 💳 💎 ⚖️ 🔧 🔨 ⚒️ 🛠️ ⛏️ 🔩 ⚙️ 🧲 🔫 💣 🔪 🗡️ ⚔️ 🛡️ 🔮 📿 💈 🔭 🔬 💊 💉 🩹 🌡️ "
+                    + "🧹 🧺 🧻 🚽 🚿 🛁 🔑 🗝️ 🚪 🛋️ 🛏️ 🧸 🎁 🎈 🎀 🪄 ✉️ 📩 📦 🏷️ 📜 📄 📅 📆 📇 📈 📉 📊 📋 📌 "
+                    + "📍 📎 📏 📐 ✂️ 🗑️ 🔒 🔓 🔏 🔐 📒 📕 📗 📘 📙 📚 📖 🔖 🔗 ✏️ 🖊️ 🖋️ 🖌️ 🖍️ 📝 🔍 🔎",
+            // Symbole
+            "✅ ☑️ ✔️ ❌ ❎ ➕ ➖ ➗ ✖️ ♾️ ‼️ ⁉️ ❓ ❔ ❕ ❗ 〰️ ⚠️ 🚸 ⛔ 🚫 🚳 🚭 🚯 🚱 🚷 📵 🔞 ☢️ ☣️ "
+                    + "⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ ⤴️ ⤵️ 🔃 🔄 🔙 🔚 🔛 🔜 🔝 🆗 🆕 🆓 🆒 🆙 🆘 ℹ️ Ⓜ️ 🅿️ "
+                    + "🔴 🟠 🟡 🟢 🔵 🟣 🟤 ⚫ ⚪ 🟥 🟧 🟨 🟩 🟦 🟪 🟫 ⬛ ⬜ 🔶 🔷 🔸 🔹 🔺 🔻 💠 🔘 🔳 🔲 ♻️ ⚜️ "
+                    + "🔱 📛 🔰 ⭕ ©️ ®️ ™️ #️⃣ *️⃣ 0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟 🎵 🎶 💲 💱 ♈ ♉ ♊ ♋ ♌ ♍ "
+                    + "♎ ♏ ♐ ♑ ♒ ♓ ⛎ 🔀 🔁 🔂 ▶️ ⏸️ ⏹️ ⏺️ ⏭️ ⏮️ ⏩ ⏪ 🔅 🔆 📶 📳 📴 🔇 🔈 🔉 🔊 🔔 🔕 📣",
+            // Flaggen (Schweiz zuerst)
+            "🇨🇭 🇱🇮 🇩🇪 🇦🇹 🇮🇹 🇫🇷 🇪🇺 🇬🇧 🇮🇪 🇪🇸 🇵🇹 🇳🇱 🇧🇪 🇱🇺 🇩🇰 🇸🇪 🇳🇴 🇫🇮 🇮🇸 🇵🇱 🇨🇿 🇸🇰 🇭🇺 🇸🇮 🇭🇷 🇧🇦 🇷🇸 🇽🇰 🇦🇱 🇲🇰 "
+                    + "🇬🇷 🇹🇷 🇺🇦 🇷🇴 🇧🇬 🇺🇸 🇨🇦 🇲🇽 🇧🇷 🇦🇷 🇨🇱 🇨🇴 🇯🇵 🇰🇷 🇨🇳 🇮🇳 🇹🇭 🇻🇳 🇦🇺 🇳🇿 🇿🇦 🇪🇬 🇲🇦 🇳🇬 🇮🇱 🇸🇦 🇦🇪 🏳️ 🏴 "
+                    + "🏁 🚩 🏳️‍🌈 🏴‍☠️",
+    };
+
+    public static final int ZULETZT = 0, FAVORITEN = 1, SMILEYS = 2;
+    private static final String K_FAVORITEN = "emoji_favoriten";
+    private static final int MAX_ZULETZT = 32;
+    private static final String K_ZULETZT = "emoji_zuletzt";
+
+    public static String[] liste(Context c, int kategorie) {
+        if (kategorie == ZULETZT) return zuletzt(c);
+        if (kategorie == FAVORITEN) return favoriten(c);
+        return LISTEN[kategorie].split(" ");
+    }
+
+    public static String[] zuletzt(Context c) {
+        String s = Prefs.get(c).getString(K_ZULETZT, "");
+        return s.isEmpty() ? new String[0] : s.split(" ");
+    }
+
+    /** Emoji als zuletzt benutzt merken (vorne, ohne Doppelte, hoechstens 32). */
+    public static void merke(Context c, String emoji) {
+        List<String> l = new ArrayList<>();
+        l.add(emoji);
+        for (String e : zuletzt(c)) {
+            if (!e.equals(emoji) && l.size() < MAX_ZULETZT) l.add(e);
+        }
+        Prefs.get(c).edit().putString(K_ZULETZT, String.join(" ", l)).apply();
+    }
+
+    public static String[] favoriten(Context c) {
+        String s = Prefs.get(c).getString(K_FAVORITEN, "");
+        return s.isEmpty() ? new String[0] : s.split(" ");
+    }
+
+    /** Favorit hinzufuegen (vorne) bzw. entfernen. Gibt true zurueck, wenn das Emoji jetzt Favorit ist. */
+    public static boolean umschalteFavorit(Context c, String emoji) {
+        List<String> l = new ArrayList<>();
+        boolean war = false;
+        for (String e : favoriten(c)) {
+            if (e.equals(emoji)) war = true; else l.add(e);
+        }
+        if (!war) l.add(0, emoji);
+        Prefs.get(c).edit().putString(K_FAVORITEN, String.join(" ", l)).apply();
+        return !war;
+    }
+}

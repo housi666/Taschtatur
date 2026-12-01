@@ -1,0 +1,14 @@
+# Taschtatur v0.1.6.0 · Build 16 · 2026-12-01
+# Öffentliches Repo housi666/Taschtatur: nur Code und Dokumente, keine Bauergebnisse
+# (APKs kommen als GitHub-Release, nicht ins Repo)
+teilen/
+*.apk
+bauen_log.txt
+CLAUDE.md
+.claude/
+Android/.gradle/
+Android/.idea/
+Android/app/build/
+Android/build/
+Android/local.properties
+*.iml

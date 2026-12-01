@@ -1,0 +1,10 @@
+// Taschtatur v0.1.1.0 · Build 7 · 2026-12-01
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = "Taschtatur"
+include ':app'

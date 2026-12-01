@@ -1,0 +1,4 @@
+// Taschtatur v0.1.1.0 · Build 7 · 2026-12-01
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

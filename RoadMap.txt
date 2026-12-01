@@ -1,0 +1,154 @@
+Taschtatur v0.1.6.0 · Build 16 · 2026-12-01 · Pre-Alpha
+Projektordner: Desktop\Claude\Taschtatur
+Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
+
+==================================================
+FAHRPLAN
+==================================================
+[x] Idee und Funktionsliste aus Screenshots (01.12.2026)
+[x] Phase 0: offene Fragen F2–F7 geklärt (01.12.2026)
+[x] Phase 0: Name festgelegt – Taschtatur (01.12.2026)
+[x] Phase 0: F8 geklärt – vorerst keine Update-Funktion (01.12.2026)
+[x] Freigabe durch Housi (01.12.2026)
+[x] Pre-Alpha: Grundtastatur (ABC, Zahlen, Langdruck, Enter, Löschen) – v0.1.1.0 (01.12.2026)
+[x] Pre-Alpha: Symbolseiten 1/3–3/3 – v0.1.3.0 (01.12.2026)
+[x] Pre-Alpha: Werkzeugleiste und Pfeilreihe – v0.1.5.0 (01.12.2026)
+[ ] Pre-Alpha: Einstellungs-App (Höhe) – Farben seit v0.1.2.0, Ton und Vibration seit v0.1.1.0
+[x] Emoji-Seite (vorgezogen) – v0.1.3.0 (01.12.2026)
+[ ] Alpha: Feinschliff, Tests auf dem XCover7
+[ ] Beta / Prerelease / Release 1.0.0
+
+==================================================
+EIGENE EINTRÄGE
+==================================================
+Wichtig:
+
+
+
+Mittel:
+
+
+
+Optional:
+
+
+
+Zukunft:
+
+
+
+==================================================
+FUNKTIONEN v1 (Basis: Screenshots der alten Tastatur)
+==================================================
+WERKZEUGLEISTE
+[x] Kopieren, Einfügen, Ausschneiden
+[x] Alles markieren (statt Rechner, F2)
+[x] Rückgängig: nutzt das Rückgängig des Textfelds (sonst Strg+Z); funktioniert in normalen
+    Android-Textfeldern, nicht in jeder App (z. B. Webseiten) (C)
+[x] Einstellungen (Zahnrad, öffnet Einstellungs-App)
+[x] Pfeil ^ zum Ein-/Ausklappen der Pfeilreihe (wird gemerkt)
+
+PFEILREIHE
+[x] Tab, ↑, ↓, ←, → (Pfeile wiederholen beim Halten)
+[x] Keine Sprachwahl: die 5 Tasten nutzen die ganze Breite (C)
+
+BUCHSTABEN (QWERTZ Deutsch Schweiz, ohne ß – F4)
+[x] Zahlenreihe 1–0 fix oben
+[x] ü ö ä, Shift, Löschen; Löschen-Taste wird breiter, wo ß war (C)
+[x] Langdruck-Zeichen (q→@, e→€, d→đ, g→ĝ, h→ĥ, j→ĵ, y→ýÿ, n→ñ, m→µ usw.)
+    seit v0.1.3.1 wie alte Tastatur: q–p zusätzlich Ziffern 1–0, a → ä à á â ã å æ ą,
+    Punkt → Raster [ ] < > /  ¿ · = + - ( ) ' " · # & * _ @ ; :
+    dazu Akzente (C): e→é è ê ë, a→à á â æ å, o→ó ò ô œ ø, u→ú ù û, i→í ì î ï,
+    c→ç, s→š ś, z→ž, Punkt→… : ; -, ?→! ¿ ¡
+[x] Untere Reihe: 123?, Emoji, Komma (statt Mikrofon, F2), Leertaste, Punkt, ?/!, Enter
+    (123? und Emoji seit v0.1.3.0 aktiv)
+[x] Umschalttaste: einmal = ein Grossbuchstabe, doppelt = Feststelltaste (C)
+[x] Grossschreibung am Satzanfang, wenn das Textfeld es wünscht (C)
+[x] Löschen-Taste wiederholt beim Halten (C)
+[x] Enter passt sich dem Textfeld an (Senden, Suchen, Weiter, Fertig, Los) (C)
+
+SYMBOLSEITEN (1:1 wie alte Tastatur nach Housis Screenshots – F7, F11 erledigt v0.1.4.0)
+[x] 1/3: Klammern, Währungen £€$, Mathe, Zahlenblock 1–9/0, Satzzeichen
+[x] 2/3: Brüche, ° π √, ₽ ₹ ¥, ≠ ≈ ≤ ≥ ± ∞ ‰, Anführungszeichen, © ® ™ « » ¿ ¡ § ¶ №, Häkchen/Sterne
+[x] 3/3: Unterkategorien (Mathe Σ, Formen ❖, Währung $, Hoch-/Tiefgestellt Xₙ, Akzente Ñ, Eingekreist Ⓝ)
+
+EMOJI
+[x] Emoji-Seite: eigene Liste, 10 Kategorien + Zuletzt, scrollbar (F9) (C)
+[x] Zahlenfelder öffnen direkt den Zahlenblock (C)
+[x] Emoji-Favoriten: lange drücken = hinzufügen/entfernen, eigene Kategorie ⭐ (Housi)
+[x] Emoji-Seite ganz aufklappen (fast doppelt so hoch) (Housi)
+
+EINSTELLUNGEN
+Design:
+[x] Akzentfarbe (Schrift und Tastenrand) – auch als Verlauf (v0.1.2.0)
+[x] Tastenfarbe / Tastenhintergrund
+[x] Hintergrundfarbe, auch als Verlauf (kein eigenes Bild vorerst – F3)
+[x] Leuchten (Glow) ein/aus (C)
+[x] Vorlagen: Neon-Pink, Carbon, Synthwave, Regenbogen, Ozean, Aurora, Lava; eigene = frei anpassen (C)
+[x] Farbwahl (Farbfeld, Farbton, Hex, Schnellwahl) und eigener Verlauf 2–5 Farben (Housi)
+[x] Bewegung der Verläufe: Aus | Langsam | Mittel | Schnell (Housi)
+[x] Live-Vorschau beim Einstellen (C)
+Tippen (F5, seit v0.1.1.1 je «Wie Handy | Ein | Aus»):
+[x] Tastenton ein/aus (unabhängig)
+[x] «Wie Handy»: Ton folgt Berührungstönen und Lautlos-Modus,
+    Vibration folgt «Vibration bei Berührung» (Standard) (C)
+[x] Vibration ein/aus (unabhängig)
+Grösse (F6):
+[ ] Tastaturhöhe einstellbar (Schieberegler mit Vorschau) (C)
+
+GRUNDSÄTZE
+[x] Was du tippst, verlässt das Handy nie; Internet nur für die Update-Prüfung (seit v0.1.6.0) (C)
+[x] Update-Funktion nach P29 über GitHub-Releases housi666/Taschtatur (seit v0.1.6.0, ersetzt F8)
+[x] Öffentliches Repo housi666/Taschtatur, veroeffentlichen.bat (Code + Release) (Housi)
+[ ] Keine Werbung, kein Konto
+[x] APK per Doppelklick auf bauen.bat, Ablage in teilen\
+[ ] Ziel-Gerät: Samsung Galaxy XCover7
+
+BEWUSST NICHT (Entscheid 01.12.2026)
+- Rechner
+- Spracheingabe / Mikrofon
+- Wortvorschläge / Autokorrektur
+- Weitere Sprachen/Layouts, ß
+- Eigenes Hintergrundbild (vorerst)
+
+==================================================
+OFFEN
+==================================================
+F10 Paketname ch.housi.taschtatur festgelegt (Vorschlag aus CLAUDE.md). Nie mehr
+    ändern, sonst gehen Einstellungen verloren. Bestätigung Housi.
+
+==================================================
+ZUKUNFT
+==================================================
+- Eigenes Hintergrundbild aus der Galerie (F3, vorerst nicht)
+- Symbolseite 3/3 überarbeiten (F7, vorerst übernommen)
+- Eigene Wortliste (lokal), falls später doch Vorschläge gewünscht
+- Einhandmodus
+- Zwischenablage-Verlauf
+- Eigene Designs unter einem Namen speichern (mehrere eigene Vorlagen)
+
+==================================================
+ERLEDIGT
+==================================================
+Gross:
+- 01.12.2026 v0.1.6.0: Update-Funktion (P29) und Veröffentlichung auf GitHub (F8 aufgehoben, Entscheid Housi)
+- 01.12.2026 v0.1.5.0: Werkzeugleiste, Pfeilreihe, Emoji-Favoriten, Emoji ganz aufklappen
+- 01.12.2026 v0.1.4.0: Symbolseiten 1/3–3/3 und Zahlenblock «1234» 1:1 wie alte Tastatur (F11)
+- 01.12.2026 v0.1.3.0: Symbolseiten 1/3–3/3 mit Zahlenblock, Emoji-Seite (F9 umgesetzt: eigene Liste)
+- 01.12.2026 v0.1.2.0: Design mit Farbwahl, Verläufen, Vorlagen, Bewegung und Live-Vorschau
+- 01.12.2026 Pre-Alpha v0.1.1.0: Grundtastatur, Einstellungs-App (Gerüst), bauen.bat, erste APK
+Mittel:
+Klein:
+- 01.12.2026 Alte APKs (Build 7–13) aus teilen\ in den Papierkorb, nur neueste bleibt (Abweichung E15, Housi)
+- 01.12.2026 v0.1.5.1: bauen.bat räumt alte APKs automatisch in den Papierkorb
+- 01.12.2026 v0.1.3.1: Langdruck wie alte Tastatur (Screenshots): Punkt-Raster 3 x 7, a → ä à á â ã å æ ą, Ziffern auf q–p
+- 01.12.2026 v0.1.1.2: Glanz-Stil wie Lyricster/MainPage (Spiegelung, fixierter Lichtstreifen) auf allen Flächen der Einstellungs-App
+- 01.12.2026 v0.1.1.1: Tipps, Changelog, Support im eigenen Design; Ton/Vibration «Wie Handy»
+- 01.12.2026 Funktionsliste aus Screenshots erstellt
+- 01.12.2026 Projektordner, CLAUDE.md und Changelog.txt angelegt (Übergabe an Code-Tab)
+- 01.12.2026 Name festgelegt: Taschtatur (vorher Arbeitstitel KeyBoard, KeyTap verworfen)
+- 01.12.2026 F2–F7 geklärt: Alles markieren, kein Bild,
+  nur Deutsch CH ohne ß, Ton/Vibration getrennt, Höhe einstellbar,
+  Symbolseiten übernehmen
+- 01.12.2026 F8 geklärt: vorerst keine Update-Funktion (Ausnahme von P29,
+  Freigabe Housi); App bleibt ohne Internetberechtigung

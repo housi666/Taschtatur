@@ -1,0 +1,67 @@
+// Taschtatur v0.1.5.0 · Build 14 · 2026-12-01
+package ch.housi.taschtatur;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.media.AudioManager;
+import android.provider.Settings;
+
+/** Einstellungen der Tastatur. Bleiben bei Updates erhalten (gleicher Paketname, gleiche Signatur). */
+public final class Prefs {
+    public static final String DATEI = "taschtatur";
+    public static final String TON = "ton_modus";
+    public static final String VIBRATION = "vibration_modus";
+    public static final String PFEILREIHE = "pfeilreihe";
+
+    /** Modus fuer Ton und Vibration. */
+    public static final int WIE_HANDY = 0, EIN = 1, AUS = 2;
+
+    // bis v0.1.1.0: Ein/Aus als boolean
+    private static final String ALT_TON = "ton";
+    private static final String ALT_VIBRATION = "vibration";
+
+    private Prefs() { }
+
+    public static SharedPreferences get(Context c) {
+        return c.getSharedPreferences(DATEI, Context.MODE_PRIVATE);
+    }
+
+    public static int ton(Context c) { return modus(c, TON, ALT_TON); }
+
+    public static int vibration(Context c) { return modus(c, VIBRATION, ALT_VIBRATION); }
+
+    public static void setze(Context c, String key, int modus) {
+        get(c).edit().putInt(key, modus).apply();
+    }
+
+    private static int modus(Context c, String key, String alt) {
+        SharedPreferences p = get(c);
+        if (p.contains(key)) return p.getInt(key, WIE_HANDY);
+        // Uebernahme aus v0.1.1.0: bewusst ausgeschaltet bleibt aus, sonst neu "Wie Handy"
+        if (p.contains(alt) && !p.getBoolean(alt, true)) return AUS;
+        return WIE_HANDY;
+    }
+
+    // ---- Was ist auf dem Handy eingestellt? ----
+
+    /** Einstellungen → Töne und Vibration → Systemtöne: Berührungstöne. */
+    public static boolean handyBeruehrungstoene(Context c) {
+        return Settings.System.getInt(c.getContentResolver(), Settings.System.SOUND_EFFECTS_ENABLED, 1) != 0;
+    }
+
+    /** Handy auf Lautlos oder Vibrieren gestellt? */
+    public static boolean handyLautlos(Context c) {
+        AudioManager a = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+        return a != null && a.getRingerMode() != AudioManager.RINGER_MODE_NORMAL;
+    }
+
+    /** Einstellungen → Töne und Vibration → Systemvibration: Vibration bei Berührung. */
+    public static boolean handyVibration(Context c) {
+        return Settings.System.getInt(c.getContentResolver(), Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) != 0;
+    }
+
+    /** Soll bei "Wie Handy" ein Ton kommen? */
+    public static boolean tonWieHandy(Context c) {
+        return handyBeruehrungstoene(c) && !handyLautlos(c);
+    }
+}

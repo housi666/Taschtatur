@@ -1,0 +1,152 @@
+Taschtatur v0.1.6.0 · Build 16 · 2026-12-01
+Changelog Taschtatur
+Neueste Version zuerst. Zeiten = Schweizer Zeit
+
+** PRE-ALPHA **
+
+v0.1.6.0 · Build 16 · 01.12.2026 --:--
+- neu: Update-Funktion nach Regelwerk P29: Einstellungen → Update → «Nach Updates suchen»
+  (neuestes GitHub-Release housi666/Taschtatur, Version und Build aus dem Dateinamen)
+- neu: Download mit Fortschritt und Abbruch, Prüfsumme SHA-256 gegen GitHub, erst dann installieren
+  (Android fragt zur Bestätigung; beim ersten Mal «Unbekannte Apps installieren» erlauben)
+- neu: Automatisch prüfen beim Öffnen der App, Standard aus; nie automatisch laden oder installieren
+- besser: Texte zu Internet angepasst: Internet nur für die Update-Prüfung, Getipptes bleibt auf dem Handy
+- intern: Entscheid F8 aufgehoben (Housi): Berechtigungen INTERNET und REQUEST_INSTALL_PACKAGES
+- intern: öffentliches Repo housi666/Taschtatur, .gitignore, README.md, veroeffentlichen.bat
+  (Code pushen und Release mit der APK erstellen)
+
+v0.1.5.1 · Build 15 · 01.12.2026 --:--
+- intern: bauen.bat legt nach jedem Build ältere APKs aus teilen\ in den Papierkorb,
+  nur die neueste bleibt (Abweichung von E15, Entscheid Housi)
+- intern: alte APKs Build 7–13 von Hand in den Papierkorb verschoben
+
+v0.1.5.0 · Build 14 · 01.12.2026 --:--
+- neu: Werkzeugleiste wie die alte Tastatur: Kopieren, Einfügen, Ausschneiden, Alles markieren,
+  Rückgängig, Einstellungen (Zahnrad), ^ zum Ein-/Ausklappen der Pfeilreihe (wird gemerkt)
+- neu: Pfeilreihe Tab ↑ ↓ ← →; Pfeile wiederholen beim Halten
+- neu: Rückgängig nutzt das Rückgängig des Textfelds (falls nicht vorhanden: Strg+Z)
+- neu: Emoji-Favoriten: Emoji lange drücken fügt hinzu bzw. entfernt; Kategorie ⭐; Stern im Raster
+- neu: Emoji-Seite ganz aufklappen (Doppelpfeil ganz rechts in der Leiste), fast doppelt so hoch
+- besser: Tipps zu Werkzeugleiste, Pfeilreihe, Favoriten und Aufklappen
+- intern: im Emulator geprüft (Pfeil, Rückgängig, Alles markieren, Ausschneiden, Einfügen,
+  Pfeilreihe ein/aus, Favorit, Aufklappen)
+
+v0.1.4.0 · Build 13 · 01.12.2026 --:--
+- besser: Symbolseiten 1:1 wie die alte Tastatur (nach Housis Screenshots, F11 erledigt):
+  6 Reihen (4 Zeichenreihen, Reihe mit Seitentaste und Löschen, untere Leiste)
+  1/3 «123!#()»: [ ] { } • · – ~ ✓ ☑ / £ € $ / \ < > 1 2 3 / % ÷ × * = + - 4 5 6 /
+       @ # ^ & ' " | 7 8 9 / 1/3 ( ) : ; _ ! 0 ⌫
+  2/3 «{}_»: ½ ⅓ ⅔ ¼ ¾ ² ³ ° π √ / ₽ ₹ ¥ ≠ ≈ ≤ ≥ ± ∞ ‰ / “ ” ‘ ’ ` ´ „ ‚ ‹ › /
+       © ® ™ « » ¿ ¡ § ¶ № / 2/3 — ✗ ✖ ★ ☆ ✔ ● ⌫
+  3/3 «ALLE»: Reiter Σ ❖ $ Xₙ Ñ Ⓝ unten; Σ = 0–9, Brüche ½ … ⅒, ° ′ ″ + - * / % ‰ ( ) =
+- neu: Zahlenblock «1234» wie die alte Tastatur: ( ) 1 2 3 % / + - 4 5 6 = / / * 7 8 9 ⌫ /
+  123? , [Leertaste] 0 . ↵ — 4 hohe Reihen, Ziffern doppelt breit
+- neu: untere Leiste der Symbolseiten: ABC, 1234, Komma, Leertaste mit Seitenname, Punkt, ?, Enter
+- besser: Zahlen- und Telefonfelder öffnen direkt den Zahlenblock «1234»
+- entfällt: frühere Mathe-Zeichen ∑ ∏ ∫ … im Reiter Σ (alte Tastatur zeigt dort Ziffern und Brüche)
+- intern: Reihenhöhe je Layout (5 / 6 / 4 Reihen); im Emulator mit den Screenshots verglichen
+
+v0.1.3.1 · Build 12 · 01.12.2026 --:--
+- besser: Langdruck wie die alte Tastatur (nach Housis Screenshots):
+  Punkt → Raster 3 × 7: [ ] < > / \ ¿ · = + - ( ) ' " · # & * _ @ ; :
+  a → ä à á â ã å æ ą; obere Reihe zusätzlich Ziffern (q → @ 1, w → 2 … p → 0)
+- besser: Langdruck-Popup kann mehrere Reihen haben; vorgewählt ist das Feld nächst dem Finger,
+  Auswahl mit dem Finger nach links/rechts und oben/unten
+- besser: Punkt-Taste zeigt «…» als Hinweis auf das Raster
+- «…» liegt nicht mehr auf dem Punkt der Buchstabenseite (fehlt im Raster der alten Tastatur),
+  neu als Langdruck auf dem Punkt im Zahlenblock (Seite 1/3) (C)
+
+v0.1.3.0 · Build 11 · 01.12.2026 --:--
+- neu: Symbolseite 1/3: Zeichen links (+ × ÷ = % < > Klammern | ~ € $ £ ¥ # & * @ ! ? ' " : ; / \),
+  Zahlenblock 7-8-9 / 4-5-6 / 1-2-3 / , 0 . rechts
+- neu: Symbolseite 2/3: Brüche, ° π √ ∞ ±, ≠ ≈ ≤ ≥ ‰ µ, ₽ ₹ ¥ ¢ ₿, Anführungszeichen „ “ ” ‚ ‘ ’ « » ‹ ›,
+  © ® ™ ¿ ¡ § ¶ №, Häkchen ✓ ✗, Stern ★
+- neu: Symbolseite 3/3 mit Reitern: Mathe Σ, Formen ❖, Währung $, Hoch-/Tiefgestellt Xₙ,
+  Akzente Ñ (Langdruck = Grossbuchstabe), Eingekreist Ⓝ
+- neu: untere Reihe der Symbolseiten: ABC, Seite 1/3 → 2/3 → 3/3, _, Leertaste, ^, Löschen, Enter
+- neu: Emoji-Seite: Zuletzt, Smileys, Gesten, Herzen, Tiere, Essen, Reisen, Aktivität, Objekte,
+  Symbole, Flaggen (Schweiz zuerst); scrollbar mit Schwung, zuletzt benutzte (bis 32) zuerst
+- neu: Zahlen-, Telefon- und Datumsfelder öffnen direkt den Zahlenblock
+- neu: Langdruck auf Symbolseiten, z. B. - → − – —, " → „ “ ” « », < → ≤ ‹ «, * → • ★
+- besser: Tipps zu Zahlen, Symbolen und Emojis
+- intern: F9 umgesetzt (eigene Emoji-Liste, keine Bibliothek); als echte Tastatur im Emulator geprüft
+- Anordnung der Symbolseiten nach den Stichworten aus der RoadMap (Screenshots fehlen, F11)
+
+v0.1.2.0 · Build 10 · 01.12.2026 --:--
+- neu: Design-Bereich in der Einstellungs-App mit Live-Vorschau (echte Tastatur zum Antippen)
+- neu: Vorlagen Neon-Pink, Carbon, Synthwave, Regenbogen (Housis MainPage-Farben), Ozean, Aurora, Lava
+- neu: Akzent (Schrift, Tastenrand, Leuchten) und Hintergrund je als Farbe oder Verlauf;
+  10 Akzent- und 8 Hintergrund-Verläufe zur Auswahl
+- neu: eigener Verlauf mit 2–5 Farben (+ / −, Farbe antippen zum Ändern)
+- neu: Farbwahl ohne Bibliothek: Farbfeld, Farbton-Leiste, Hex-Code, Schnellwahl mit Regelwerk-Farben
+- neu: Tastenfarbe frei wählbar
+- neu: Bewegung Aus | Langsam | Mittel | Schnell: Verläufe fliessen nahtlos über die Tastatur
+  (ca. 30 Bilder/s, nur solange die Tastatur sichtbar ist)
+- neu: Leuchten Ein/Aus; das Leuchten folgt dem Verlauf (weichgezeichneter Rand)
+- besser: Tipps mit neuer Kategorie Design
+- intern: Klassen Design, FarbFeld, Muster; Fenster mit Abbrechen/Übernehmen; im Emulator geprüft
+
+v0.1.1.2 · Build 9 · 01.12.2026 --:--
+- besser: Glanz-Stil wie Lyricster und MainPage: Spiegelung in der oberen Hälfte,
+  helle Innenkante, Rand in Funktionsfarbe, schmaler geneigter Lichtstreifen,
+  am Bildschirm fixiert (zieht gemeinsam über alle Flächen, 7-s-Takt, aus bei «weniger Bewegung»)
+- besser: Glanz auch auf Fenstern, Karten (mit Akzentleiste oben), Phasen-Abzeichen,
+  Kategorie-Chips, Auswahl-Leisten «Wie Handy | Ein | Aus» und Testfeld
+- besser: Klick-Rückmeldung (P21) bleibt nach dem Loslassen 180 ms sichtbar
+- fix: Leuchten der Titel wurde kantig abgeschnitten
+- intern: neue Klasse Glanz (Drawable), im Emulator geprüft
+
+v0.1.1.1 · Build 8 · 01.12.2026 --:--
+- neu: Ton und Vibration je «Wie Handy | Ein | Aus» (Standard: Wie Handy)
+  Ton folgt den Berührungstönen und dem Lautlos-Modus des Handys,
+  Vibration folgt «Vibration bei Berührung» (Samsung-Tastaturvibration)
+- neu: Einstellungs-App zeigt, was auf dem Handy gerade eingestellt ist
+- besser: Tipps-Fenster im eigenen Design mit Kategorien (Allgemein, Tippen,
+  Ton & Vibration, Einrichten) und Symbol-Tasten
+- besser: Changelog-Fenster mit Versionskarten, Typ-Farben (neu, besser, fix, intern)
+  und Markierung der aktuellen Version
+- besser: Support-Fenster im gleichen Design
+- intern: Vibration über VibratorManager (Android 12+); alte Ein/Aus-Einstellung wird übernommen
+
+v0.1.1.0 · Build 7 · 01.12.2026 --:--
+- neu: Grundtastatur QWERTZ Deutsch (Schweiz) ohne ß, Zahlenreihe fix oben, ü ö ä
+- neu: Langdruck-Zeichen mit Popup (q→@, e→€, d→đ, g→ĝ, h→ĥ, j→ĵ, y→ýÿ, n→ñ, m→µ),
+  dazu Akzente (é è à ç ñ …), Punkt→… : ; -, ?→! ¿ ¡
+- neu: Umschalttaste einmal = ein Grossbuchstabe, doppelt = Feststelltaste
+- neu: Grossschreibung am Satzanfang, wenn das Textfeld es wünscht
+- neu: Löschen-Taste breit, wiederholt beim Halten
+- neu: Enter passt sich dem Textfeld an (Senden, Suchen, Weiter, Fertig, Los)
+- neu: Neon-Pink-Design mit Leuchtrand, Schrift Inter
+- neu: Tastenton und Vibration je ein/aus
+- neu: Einstellungs-App: Einrichtungshilfe (einschalten, als Standard wählen, Status),
+  Testfeld, Tipps, Support, Changelog, Phasen-Abzeichen, Fusszeile,
+  glänzende Display-Knöpfe in Funktionsfarben
+- intern: Android-Projekt in Android\ (Java, keine Bibliotheken), Paketname ch.housi.taschtatur
+- intern: bauen.bat → APK in teilen\, Log in bauen_log.txt; Version aus Version.java
+- 123? und Emoji noch ohne Funktion (folgen)
+
+** PHASE 0 **
+
+v0.1.0.5 · Build 6 · 01.12.2026 21:23
+- F8 geklärt: vorerst keine Update-Funktion (Ausnahme von P29, Freigabe Housi);
+  keine Internetberechtigung, Update = neue APK per bauen.bat aus teilen\
+- Phase 0 damit abgeschlossen, wartet auf Freigabe für Pre-Alpha
+
+v0.1.0.4 · Build 5 · 01.12.2026 21:20
+- Projektordner Desktop\Claude\Taschtatur angelegt
+- CLAUDE.md mit allen Projektinfos für den Code-Tab
+- RoadMap.txt: offene Frage F8 (Update-Funktion vs. keine Internetberechtigung)
+
+v0.1.0.3 · Build 4 · 01.12.2026 17:41
+- Name festgelegt: Taschtatur (vorher Arbeitstitel KeyBoard)
+
+v0.1.0.2 · Build 3 · 01.12.2026 17:39
+- Name wieder offen
+
+v0.1.0.1 · Build 2 · 01.12.2026 12:21
+- F2–F7 geklärt (Alles markieren, kein Hintergrundbild, nur Deutsch CH ohne ß,
+  Ton/Vibration getrennt, Höhe einstellbar, Symbolseiten übernehmen)
+
+v0.1.0.0 · Build 1 · 01.12.2026 12:16
+- Projektidee, Funktionsliste aus Screenshots der alten Tastatur
+- Entscheid: kein Rechner, keine Spracheingabe, keine Wortvorschläge

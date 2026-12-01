@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Taschtatur v0.1.1.0 · Build 7 · 2026-12-01 -->
+<resources>
+    <style name="Theme.Taschtatur" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tt_bg</item>
+        <item name="android:statusBarColor">@color/tt_bg</item>
+        <item name="android:navigationBarColor">@color/tt_bg</item>
+        <item name="android:colorAccent">@color/tt_accent</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+    </style>
+    <color name="tt_bg">#0F1014</color>
+    <color name="tt_accent">#FF2BD6</color>
+    <color name="ic_launcher_bg">#15161C</color>
+</resources>

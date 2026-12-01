@@ -1,0 +1,28 @@
+// Taschtatur v0.1.1.0 · Build 7 · 2026-12-01
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ch.housi.taschtatur'   // Paketname nie mehr aendern (sonst gehen Einstellungen verloren)
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ch.housi.taschtatur"
+        minSdk 26
+        targetSdk 34
+        versionCode 16             // = Build-Nummer (setzt bauen.ps1 aus Version.java)
+        versionName "0.1.6.0"     // = Version (setzt bauen.ps1 aus Version.java)
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+// Keine Abhaengigkeiten, keine Bibliotheken
