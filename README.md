@@ -15,7 +15,7 @@ Updates findet die App selbst: Einstellungen → Update → «Nach Updates suche
 
 - QWERTZ Deutsch (Schweiz) ohne ß, Zahlenreihe oben, Zusatzzeichen per Langdruck
 - Symbolseiten 1/3–3/3, grosser Zahlenblock, Emojis mit Favoriten
-- Werkzeugleiste: Kopieren, Einfügen, Ausschneiden, Alles markieren, Rückgängig, Pfeiltasten
+- Pfeilreihe mit Zahnrad (Einstellungen) und Pfeiltasten, ein-/ausschaltbar
 - Farben, Verläufe und Vorlagen, auf Wunsch fliessend animiert
 - Tastenton und Vibration wie am Handy eingestellt oder je ein/aus
 

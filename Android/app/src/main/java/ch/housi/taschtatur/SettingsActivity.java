@@ -1,4 +1,4 @@
-// Taschtatur v0.1.6.3 · Build 19 · 2026-12-02
+// Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -344,6 +344,7 @@ public class SettingsActivity extends Activity {
         vorschau = new KeyboardView(this);
         vorschau.setDesign(design.kopie());
         vorschau.setTastenVorschau(Prefs.vorschau(this));
+        vorschau.setPfeilreihe(Prefs.get(this).getBoolean(Prefs.PFEILREIHE, true));
         LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(-1, -2);
         vlp.topMargin = px(8);
         col.addView(vorschau, vlp);
@@ -406,6 +407,11 @@ public class SettingsActivity extends Activity {
 
         View abstand = new View(this);
         designTeil.addView(abstand, new LinearLayout.LayoutParams(-1, px(8)));
+        segment(designTeil, "Pfeilreihe", new String[]{"Ein", "Aus"}, new float[]{1f, 1f},
+                new int[]{1, 0}, Prefs.get(this).getBoolean(Prefs.PFEILREIHE, true) ? 1 : 0, w -> {
+                    Prefs.get(this).edit().putBoolean(Prefs.PFEILREIHE, w == 1).apply();
+                    vorschau.setPfeilreihe(w == 1);
+                });
         segment(designTeil, "Gedrückte Taste gross anzeigen", new String[]{"Ein", "Aus"}, new float[]{1f, 1f},
                 new int[]{1, 0}, Prefs.vorschau(this) ? 1 : 0, w -> {
                     Prefs.get(this).edit().putBoolean(Prefs.VORSCHAU, w == 1).apply();

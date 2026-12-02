@@ -1,4 +1,4 @@
-// Taschtatur v0.1.5.0 · Build 14 · 2026-12-01
+// Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -54,7 +54,6 @@ public class KeyboardView extends View {
     // Pfeilreihe
     public static final int K_TABT = 18, K_HOCH = 19, K_RUNTER = 20, K_LINKS = 21, K_RECHTS = 22;
 
-    private static final float LEISTE_DP = 44f;
     private static final float PFEIL_DP = 40f;
     private static final float EMOJI_GROSS = 1.85f;  // ganz aufgeklappt: so viel hoeher
 
@@ -104,7 +103,6 @@ public class KeyboardView extends View {
     private final List<Key[]>[] layouts = new List[6];
     private List<Key[]> rows;
     private final List<Key[]> alle = new ArrayList<>(); // Werkzeugleiste + Pfeilreihe + aktuelles Layout
-    private Key[] werkzeug;
     private Key[] pfeile;
     private boolean pfeilreihe = true;
     private boolean emojiGross = false;
@@ -216,11 +214,8 @@ public class KeyboardView extends View {
         icon.setStrokeJoin(Paint.Join.ROUND);
         icon.setStrokeCap(Paint.Cap.ROUND);
         buildLayouts();
-        // Werkzeugleiste wie die alte Tastatur: Kopieren, Einfuegen, Ausschneiden, Alles markieren,
-        // Rueckgaengig, Einstellungen, ^ (Pfeilreihe ein/aus)
-        werkzeug = new Key[]{fn(K_KOPIEREN, "", 1), fn(K_EINFUEGEN, "", 1), fn(K_AUSSCHNEIDEN, "", 1),
-                fn(K_ALLES, "", 1), fn(K_RUECK, "", 1), fn(K_EINST, "", 1), fn(K_PFEILREIHE, "", 1)};
-        pfeile = new Key[]{fn(K_TABT, "", 1), fn(K_HOCH, "", 1), fn(K_RUNTER, "", 1), fn(K_LINKS, "", 1),
+        // Pfeilreihe (immer offen, in den Einstellungen ein-/ausschaltbar): Zahnrad = Einstellungen, Pfeile
+        pfeile = new Key[]{fn(K_EINST, "", 1), fn(K_HOCH, "", 1), fn(K_RUNTER, "", 1), fn(K_LINKS, "", 1),
                 fn(K_RECHTS, "", 1)};
         pfeilreihe = Prefs.get(c).getBoolean(Prefs.PFEILREIHE, true);
         rows = layouts[M_ABC];
@@ -461,7 +456,7 @@ public class KeyboardView extends View {
     }
 
     /** Oberkante des Tastenbereichs. */
-    private float oben() { return (LEISTE_DP + (pfeilreihe ? PFEIL_DP : 0)) * dp; }
+    private float oben() { return pfeilreihe ? PFEIL_DP * dp : 0; }
 
     /** Normale Reihenhoehe (Buchstaben). */
     private float normReihe() { return ROW_DP * dp; }
@@ -497,30 +492,23 @@ public class KeyboardView extends View {
         }
     }
 
-    /** Werkzeugleiste und Pfeilreihe anordnen (gleich breite Felder). */
+    /** Pfeilreihe oben anordnen (gleich breite Felder). */
     private void ordneOben(int w) {
         float pad = 3 * dp, gap = 2.5f * dp;
-        float bw = (w - 2 * pad) / werkzeug.length;
-        for (int i = 0; i < werkzeug.length; i++) {
-            werkzeug[i].r.set(pad + i * bw + gap, gap, pad + (i + 1) * bw - gap, LEISTE_DP * dp - gap);
-        }
         float pw = (w - 2 * pad) / pfeile.length;
-        float y0 = LEISTE_DP * dp;
         for (int i = 0; i < pfeile.length; i++) {
-            pfeile[i].r.set(pad + i * pw + gap, y0 + gap, pad + (i + 1) * pw - gap, y0 + PFEIL_DP * dp - gap);
+            pfeile[i].r.set(pad + i * pw + gap, pad + gap, pad + (i + 1) * pw - gap, PFEIL_DP * dp - gap);
         }
     }
 
-    /** Werkzeugleiste, Pfeilreihe (falls an) und aktuelles Layout; Raender ohne Werkzeugleiste. */
+    /** Pfeilreihe (falls eingeschaltet) und aktuelles Layout. */
     private void baueRaender() {
         alle.clear();
-        alle.add(werkzeug);
         if (pfeilreihe) alle.add(pfeile);
         alle.addAll(rows);
         float rad = 6 * dp;
         tastenRaender.reset();
         for (Key[] row : alle) {
-            if (row == werkzeug) continue;
             for (Key k : row) tastenRaender.addRoundRect(k.r, rad, rad, Path.Direction.CW);
         }
     }
@@ -542,10 +530,10 @@ public class KeyboardView extends View {
         baueShader();
     }
 
-    /** Pfeilreihe ein-/ausklappen (Taste ^), wird gespeichert. */
-    private void schaltePfeilreihe() {
-        pfeilreihe = !pfeilreihe;
-        Prefs.get(getContext()).edit().putBoolean(Prefs.PFEILREIHE, pfeilreihe).apply();
+    /** Pfeilreihe ein-/ausschalten (Einstellung, Entscheid Housi 02.12.2026: nicht klappbar). */
+    public void setPfeilreihe(boolean an) {
+        if (an == pfeilreihe) return;
+        pfeilreihe = an;
         baueRaender();
         requestLayout();
         invalidate();
@@ -632,20 +620,9 @@ public class KeyboardView extends View {
 
         c.drawRect(0, 0, getWidth(), getHeight(), bg);
         float rad = 6 * dp;
-        // Werkzeugleiste: dunkles Band, Trennlinie in Akzentfarbe
-        fill.setColor(cDunkel);
-        fill.setAlpha(170);
-        c.drawRect(0, 0, getWidth(), LEISTE_DP * dp, fill);
-        fill.setAlpha(255);
-        stroke.setAlpha(90);
-        c.drawLine(0, LEISTE_DP * dp, getWidth(), LEISTE_DP * dp, stroke);
         for (Key[] row : alle) {
             for (Key k : row) {
                 boolean aktiv = isDown(k) || (k.type == K_TAB && k.wert == s3Reiter);
-                if (row == werkzeug) {
-                    if (aktiv) { fill.setColor(cTasteDown); c.drawRoundRect(k.r, rad, rad, fill); }
-                    continue;
-                }
                 boolean fnKey = (k.type != K_CHAR && k.type != K_SPACE) || k.zahl;
                 fill.setColor(aktiv ? cTasteDown : (fnKey ? cTasteFn : cTaste));
                 c.drawRoundRect(k.r, rad, rad, fill);
@@ -1341,7 +1318,6 @@ public class KeyboardView extends View {
                 baueSym3();
                 invalidate();
                 return;
-            case K_PFEILREIHE: schaltePfeilreihe(); return;
             case K_KOPIEREN: case K_EINFUEGEN: case K_AUSSCHNEIDEN: case K_ALLES: case K_RUECK: case K_EINST:
             case K_TABT:
                 if (listener != null) listener.onAktion(k.type);

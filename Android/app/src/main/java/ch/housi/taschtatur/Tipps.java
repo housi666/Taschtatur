@@ -1,4 +1,4 @@
-// Taschtatur v0.1.6.3 · Build 19 · 2026-12-02
+// Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
 package ch.housi.taschtatur;
 
 /** Inhalt des Tipps-Fensters (P19: Kategorien, zuerst Allgemein). */
@@ -29,8 +29,8 @@ public final class Tipps {
                     {"😊", "Emojis", "Smiley-Taste öffnet die Emojis. Oben die Kategorien, das Raster lässt sich scrollen. Zuletzt benutzte Emojis stehen unter der Uhr."},
                     {"⭐", "Emoji-Favoriten", "Emoji lange drücken: kommt zu den Favoriten (Stern oben in der Leiste). Nochmals lange drücken entfernt es."},
                     {"⌃", "Emojis ganz aufklappen", "Doppelpfeil ganz rechts in der Emoji-Leiste: Die Emoji-Seite wird fast doppelt so hoch. Nochmals antippen klappt sie zu."},
-                    {"⚙", "Werkzeugleiste", "Oben: Kopieren, Einfügen, Ausschneiden, Alles markieren, Rückgängig, Einstellungen. Der Pfeil ganz rechts klappt die Pfeilreihe ein und aus."},
-                    {"→", "Pfeilreihe", "Tab und Pfeiltasten bewegen die Schreibmarke. Gedrückt halten wiederholt."},
+                    {"⚙", "Zahnrad", "Das Zahnrad links in der Pfeilreihe öffnet die Einstellungen."},
+                    {"→", "Pfeilreihe", "Die Pfeiltasten bewegen die Schreibmarke, gedrückt halten wiederholt. Die ganze Reihe lässt sich unter Einstellungen → Design ein- und ausschalten."},
             },
             { // Design
                     {"◐", "Vorlagen", "Eine Vorlage antippen setzt alle Farben auf einmal. Danach kannst du einzelne Farben weiter anpassen. Die Live-Vorschau zeigt alles sofort, du kannst darauf tippen."},

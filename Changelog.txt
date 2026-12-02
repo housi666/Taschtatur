@@ -1,8 +1,15 @@
-Taschtatur v0.1.6.3 · Build 19 · 2026-12-02
+Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.1.7.0 · Build 20 · 02.12.2026 --:--
+- besser: Werkzeugleiste entfernt (Kopieren, Einfügen, Ausschneiden, Alles markieren, Rückgängig, ^) – Housi
+- besser: Pfeilreihe immer offen, nicht mehr klappbar; Ein/Aus unter Einstellungen → Design
+- besser: Zahnrad (öffnet die Einstellungen) statt Tabulator, links in der Pfeilreihe
+- besser: Tastatur ist ohne Werkzeugleiste 44 dp niedriger
+- besser: Tipps und README angepasst
 
 v0.1.6.3 · Build 19 · 02.12.2026 --:--
 - besser: Einstellungs-App ohne Erklärtexte (Untertitel, Samsung-Hinweis, Update-Quelle,

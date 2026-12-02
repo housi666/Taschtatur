@@ -1,4 +1,4 @@
-Taschtatur v0.1.6.3 · Build 19 · 2026-12-02 · Pre-Alpha
+Taschtatur v0.1.7.0 · Build 20 · 2026-12-02 · Pre-Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -41,15 +41,11 @@ Zukunft:
 FUNKTIONEN v1 (Basis: Screenshots der alten Tastatur)
 ==================================================
 WERKZEUGLEISTE
-[x] Kopieren, Einfügen, Ausschneiden
-[x] Alles markieren (statt Rechner, F2)
-[x] Rückgängig: nutzt das Rückgängig des Textfelds (sonst Strg+Z); funktioniert in normalen
-    Android-Textfeldern, nicht in jeder App (z. B. Webseiten) (C)
-[x] Einstellungen (Zahnrad, öffnet Einstellungs-App)
-[x] Pfeil ^ zum Ein-/Ausklappen der Pfeilreihe (wird gemerkt)
+- entfernt in v0.1.7.0 (Housi 02.12.2026): Kopieren, Einfügen, Ausschneiden, Alles markieren,
+  Rückgängig und ^ gibt es nicht mehr (Code für Kopieren usw. bleibt im Dienst, falls sie zurückkommen)
 
-PFEILREIHE
-[x] Tab, ↑, ↓, ←, → (Pfeile wiederholen beim Halten)
+PFEILREIHE (immer offen, nicht klappbar; Ein/Aus unter Einstellungen → Design, seit v0.1.7.0)
+[x] Zahnrad (öffnet Einstellungs-App, ersetzt Tab), ↑, ↓, ←, → (Pfeile wiederholen beim Halten)
 [x] Keine Sprachwahl: die 5 Tasten nutzen die ganze Breite (C)
 
 BUCHSTABEN (QWERTZ Deutsch Schweiz, ohne ß – F4)
@@ -142,6 +138,7 @@ Gross:
 - 01.12.2026 Pre-Alpha v0.1.1.0: Grundtastatur, Einstellungs-App (Gerüst), bauen.bat, erste APK
 Mittel:
 Klein:
+- 02.12.2026 v0.1.7.0: Werkzeugleiste entfernt, Pfeilreihe fest (Ein/Aus in Einstellungen), Zahnrad statt Tab (Housi)
 - 02.12.2026 v0.1.6.3: Erklärtexte aus der Einstellungs-App in die Tipps verschoben (Housi)
 - 01.12.2026 Alte APKs (Build 7–13) aus teilen\ in den Papierkorb, nur neueste bleibt (Abweichung E15, Housi)
 - 01.12.2026 v0.1.5.1: bauen.bat räumt alte APKs automatisch in den Papierkorb
