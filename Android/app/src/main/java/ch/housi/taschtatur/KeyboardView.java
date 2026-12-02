@@ -1,4 +1,4 @@
-// Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
+// Taschtatur v0.1.7.1 · Build 21 · 2026-12-02
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -215,8 +215,8 @@ public class KeyboardView extends View {
         icon.setStrokeCap(Paint.Cap.ROUND);
         buildLayouts();
         // Pfeilreihe (immer offen, in den Einstellungen ein-/ausschaltbar): Zahnrad = Einstellungen, Pfeile
-        pfeile = new Key[]{fn(K_EINST, "", 1), fn(K_HOCH, "", 1), fn(K_RUNTER, "", 1), fn(K_LINKS, "", 1),
-                fn(K_RECHTS, "", 1)};
+        pfeile = new Key[]{fn(K_HOCH, "", 1), fn(K_RUNTER, "", 1), fn(K_LINKS, "", 1), fn(K_RECHTS, "", 1),
+                fn(K_EINST, "", 1)}; // Reihenfolge nach Housi 02.12.2026: rauf, runter, links, rechts, Einstellungen
         pfeilreihe = Prefs.get(c).getBoolean(Prefs.PFEILREIHE, true);
         rows = layouts[M_ABC];
         setDesign(Design.standard());

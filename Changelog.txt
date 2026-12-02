@@ -1,8 +1,11 @@
-Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
+Taschtatur v0.1.7.1 · Build 21 · 2026-12-02
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.1.7.1 · Build 21 · 02.12.2026 --:--
+- besser: Pfeilreihe neu angeordnet (von links nach rechts): ↑ ↓ ← → und Zahnrad (Einstellungen) – Housi
 
 v0.1.7.0 · Build 20 · 02.12.2026 --:--
 - besser: Werkzeugleiste entfernt (Kopieren, Einfügen, Ausschneiden, Alles markieren, Rückgängig, ^) – Housi

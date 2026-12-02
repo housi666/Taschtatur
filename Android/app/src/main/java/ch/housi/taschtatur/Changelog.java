@@ -1,4 +1,4 @@
-// Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
+// Taschtatur v0.1.7.1 · Build 21 · 2026-12-02
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,8 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.1.7.1", "21", "02.12.2026", "Pre-Alpha",
+                    "besser|Pfeilreihe neu angeordnet: ↑ ↓ ← → und rechts das Zahnrad"},
             {"0.1.7.0", "20", "02.12.2026", "Pre-Alpha",
                     "besser|Werkzeugleiste entfernt (Kopieren, Einfügen, Ausschneiden, Alles markieren, Rückgängig)",
                     "besser|Pfeilreihe immer offen, nicht mehr klappbar; Ein/Aus unter Einstellungen → Design",

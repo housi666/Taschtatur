@@ -29,7 +29,7 @@ public final class Tipps {
                     {"😊", "Emojis", "Smiley-Taste öffnet die Emojis. Oben die Kategorien, das Raster lässt sich scrollen. Zuletzt benutzte Emojis stehen unter der Uhr."},
                     {"⭐", "Emoji-Favoriten", "Emoji lange drücken: kommt zu den Favoriten (Stern oben in der Leiste). Nochmals lange drücken entfernt es."},
                     {"⌃", "Emojis ganz aufklappen", "Doppelpfeil ganz rechts in der Emoji-Leiste: Die Emoji-Seite wird fast doppelt so hoch. Nochmals antippen klappt sie zu."},
-                    {"⚙", "Zahnrad", "Das Zahnrad links in der Pfeilreihe öffnet die Einstellungen."},
+                    {"⚙", "Zahnrad", "Das Zahnrad rechts in der Pfeilreihe öffnet die Einstellungen."},
                     {"→", "Pfeilreihe", "Die Pfeiltasten bewegen die Schreibmarke, gedrückt halten wiederholt. Die ganze Reihe lässt sich unter Einstellungen → Design ein- und ausschalten."},
             },
             { // Design

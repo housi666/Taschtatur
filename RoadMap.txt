@@ -1,4 +1,4 @@
-Taschtatur v0.1.7.0 · Build 20 · 2026-12-02 · Pre-Alpha
+Taschtatur v0.1.7.1 · Build 21 · 2026-12-02 · Pre-Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -45,7 +45,8 @@ WERKZEUGLEISTE
   Rückgängig und ^ gibt es nicht mehr (Code für Kopieren usw. bleibt im Dienst, falls sie zurückkommen)
 
 PFEILREIHE (immer offen, nicht klappbar; Ein/Aus unter Einstellungen → Design, seit v0.1.7.0)
-[x] Zahnrad (öffnet Einstellungs-App, ersetzt Tab), ↑, ↓, ←, → (Pfeile wiederholen beim Halten)
+[x] ↑, ↓, ←, →, Zahnrad (öffnet Einstellungs-App, ersetzt Tab) – Reihenfolge nach Housi (v0.1.7.1);
+    Pfeile wiederholen beim Halten
 [x] Keine Sprachwahl: die 5 Tasten nutzen die ganze Breite (C)
 
 BUCHSTABEN (QWERTZ Deutsch Schweiz, ohne ß – F4)
@@ -138,6 +139,7 @@ Gross:
 - 01.12.2026 Pre-Alpha v0.1.1.0: Grundtastatur, Einstellungs-App (Gerüst), bauen.bat, erste APK
 Mittel:
 Klein:
+- 02.12.2026 v0.1.7.1: Pfeilreihe neu angeordnet: ↑ ↓ ← → ⚙ (Housi)
 - 02.12.2026 v0.1.7.0: Werkzeugleiste entfernt, Pfeilreihe fest (Ein/Aus in Einstellungen), Zahnrad statt Tab (Housi)
 - 02.12.2026 v0.1.6.3: Erklärtexte aus der Einstellungs-App in die Tipps verschoben (Housi)
 - 01.12.2026 Alte APKs (Build 7–13) aus teilen\ in den Papierkorb, nur neueste bleibt (Abweichung E15, Housi)
