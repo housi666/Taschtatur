@@ -1,4 +1,4 @@
-// Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
+// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -28,6 +28,7 @@ public class SettingsActivity extends Activity {
     private static final int F_TIPPS = 0xFF1BA3A8;
     private static final int F_SUPPORT = 0xFF8A1538;
     private static final int F_CHANGELOG = 0xFF2A6BFF;
+    private static final int F_RECHT = 0xFF818CF8;   // Rechtstexte (wie Lyricster s-terms)
 
     private static final int C_TEXT = 0xFFF2F3F7;
     private static final int C_GEDAEMPFT = 0xFF6B6E7B;
@@ -115,20 +116,28 @@ public class SettingsActivity extends Activity {
 
         // Hilfe
         abschnitt(col, "Hilfe");
-        LinearLayout reihe = new LinearLayout(this);
-        col.addView(reihe);
+        // 2 × 2: Tipps, Support / Changelog, Rechtstexte
         GlanzKnopf tipps = new GlanzKnopf(this, "Tipps", F_TIPPS);
         GlanzKnopf support = new GlanzKnopf(this, "Support", F_SUPPORT);
         GlanzKnopf log = new GlanzKnopf(this, "Changelog", F_CHANGELOG);
-        for (GlanzKnopf k : new GlanzKnopf[]{tipps, support, log}) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-            lp.rightMargin = k == log ? 0 : px(8);
-            k.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-            reihe.addView(k, lp);
+        GlanzKnopf recht = new GlanzKnopf(this, "Rechtstexte", F_RECHT);
+        GlanzKnopf[][] raster = {{tipps, support}, {log, recht}};
+        for (GlanzKnopf[] paar : raster) {
+            LinearLayout reihe = new LinearLayout(this);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+            rlp.bottomMargin = px(8);
+            col.addView(reihe, rlp);
+            for (GlanzKnopf k : paar) {
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+                lp.rightMargin = k == paar[1] ? 0 : px(8);
+                k.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+                reihe.addView(k, lp);
+            }
         }
         tipps.setOnClickListener(v -> Fenster.tipps(this));
         support.setOnClickListener(v -> Fenster.support(this));
         log.setOnClickListener(v -> Fenster.changelog(this));
+        recht.setOnClickListener(v -> Fenster.rechtstexte(this));
 
         // Fusszeile (P15)
         TextView fuss = text("Taschtatur · v" + Version.VERSION + " · Build " + Version.BUILD
@@ -345,6 +354,7 @@ public class SettingsActivity extends Activity {
         vorschau.setDesign(design.kopie());
         vorschau.setTastenVorschau(Prefs.vorschau(this));
         vorschau.setPfeilreihe(Prefs.get(this).getBoolean(Prefs.PFEILREIHE, true));
+        vorschau.setHoehe(Prefs.hoehe(this));
         LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(-1, -2);
         vlp.topMargin = px(8);
         col.addView(vorschau, vlp);
@@ -407,6 +417,7 @@ public class SettingsActivity extends Activity {
 
         View abstand = new View(this);
         designTeil.addView(abstand, new LinearLayout.LayoutParams(-1, px(8)));
+        baueHoehe(designTeil);
         segment(designTeil, "Pfeilreihe", new String[]{"Ein", "Aus"}, new float[]{1f, 1f},
                 new int[]{1, 0}, Prefs.get(this).getBoolean(Prefs.PFEILREIHE, true) ? 1 : 0, w -> {
                     Prefs.get(this).edit().putBoolean(Prefs.PFEILREIHE, w == 1).apply();
@@ -429,6 +440,36 @@ public class SettingsActivity extends Activity {
                     design.bewegung = w;
                     speichereDesign();
                 });
+    }
+
+    /** Tastaturhoehe 80–130 % per Schieberegler, Vorschau aendert sich sofort. */
+    private void baueHoehe(LinearLayout col) {
+        LinearLayout kopf = new LinearLayout(this);
+        kopf.setGravity(Gravity.CENTER_VERTICAL);
+        kopf.addView(text("Tastaturhöhe", 15, C_TEXT, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView wert = text(Prefs.hoehe(this) + " %", 15, GlanzKnopf.AKZENT, true);
+        kopf.addView(wert);
+        col.addView(kopf);
+        android.widget.SeekBar regler = new android.widget.SeekBar(this);
+        regler.setMax(10); // 80 … 130 in 5er-Schritten
+        regler.setProgress((Prefs.hoehe(this) - 80) / 5);
+        android.content.res.ColorStateList pink = android.content.res.ColorStateList.valueOf(GlanzKnopf.AKZENT);
+        regler.setProgressTintList(pink);
+        regler.setThumbTintList(pink);
+        regler.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(android.widget.SeekBar s, int p, boolean vomFinger) {
+                int prozent = 80 + p * 5;
+                wert.setText(prozent + " %");
+                Prefs.get(SettingsActivity.this).edit().putInt(Prefs.HOEHE, prozent).apply();
+                vorschau.setHoehe(prozent);
+            }
+            @Override public void onStartTrackingTouch(android.widget.SeekBar s) { }
+            @Override public void onStopTrackingTouch(android.widget.SeekBar s) { }
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = px(6);
+        lp.bottomMargin = px(14);
+        col.addView(regler, lp);
     }
 
     private void farbZeile(String titel, int[] farben, Runnable klick) {

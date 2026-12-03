@@ -1,8 +1,18 @@
-Taschtatur v0.1.7.1 · Build 21 · 2026-12-02
+Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** PRE-ALPHA **
+
+v0.1.8.0 · Build 22 · 03.12.2026 --:--
+- neu: weibliche Emojis: neue Kategorie 👩 Frauen (Gesten, Berufe, Sport, Familie, Paare)
+- neu: helle Hautfarben: bei Gesten, Menschen und Frauen jedes Emoji ohne, hell und mittelhell nebeneinander
+- neu: Tastaturhöhe 80–130 % per Schieberegler unter Design, Vorschau ändert sich sofort
+- neu: Rechtstexte-Fenster (Hilfe → Rechtstexte): Datenschutz, Nutzung, Schriften
+  (Hypik-Hinweis nach P59, Hinweis auf KI nach P12)
+- besser: Hilfe-Knöpfe als 2 × 2: Tipps, Support, Changelog, Rechtstexte
+- besser: Tipps zu Tastaturhöhe, Frauen und Hautfarben, Rechtstexte
+- intern: Pre-Alpha abgeschlossen (alle Punkte der RoadMap erledigt)
 
 v0.1.7.1 · Build 21 · 02.12.2026 --:--
 - besser: Pfeilreihe neu angeordnet (von links nach rechts): ↑ ↓ ← → und Zahnrad (Einstellungen) – Housi

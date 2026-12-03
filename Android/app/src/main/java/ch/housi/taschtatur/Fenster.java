@@ -1,4 +1,4 @@
-// Taschtatur v0.1.2.0 · Build 10 · 2026-12-01
+// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -336,25 +336,32 @@ public final class Fenster {
 
     // ------------------------------------------------------------------ Tipps
 
-    public static void tipps(Activity a) {
-        Fenster f = new Fenster(a, "Tipps", "So holst du alles aus Taschtatur heraus");
-        f.tippsAufbauen();
+    public static void rechtstexte(Activity a) {
+        Fenster f = new Fenster(a, "Rechtstexte", "Datenschutz, Nutzung und Schriften");
+        f.tippsAufbauen(Rechtstexte.KATEGORIEN, Rechtstexte.EINTRAEGE);
         f.zeige();
     }
 
-    private void tippsAufbauen() {
+    public static void tipps(Activity a) {
+        Fenster f = new Fenster(a, "Tipps", "So holst du alles aus Taschtatur heraus");
+        f.tippsAufbauen(Tipps.KATEGORIEN, Tipps.EINTRAEGE);
+        f.zeige();
+    }
+
+    /** Kategorien als Chips oben, Eintraege als Karten {Symbol, Titel, Text} (Tipps und Rechtstexte). */
+    private void tippsAufbauen(String[] kategorien, String[][][] eintraege) {
         HorizontalScrollView hs = new HorizontalScrollView(a);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout chips = new LinearLayout(a);
         hs.addView(chips);
         final LinearLayout liste = new LinearLayout(a);
         liste.setOrientation(LinearLayout.VERTICAL);
-        final TextView[] cs = new TextView[Tipps.KATEGORIEN.length];
+        final TextView[] cs = new TextView[kategorien.length];
         for (int i = 0; i < cs.length; i++) {
             final int k = i;
-            TextView c = text(Tipps.KATEGORIEN[i], 13, C_TEXT, true);
+            TextView c = text(kategorien[i], 13, C_TEXT, true);
             c.setPadding(px(14), px(7), px(14), px(7));
-            c.setOnClickListener(v -> zeigeKategorie(k, cs, liste));
+            c.setOnClickListener(v -> zeigeKategorie(eintraege[k], k, cs, liste));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             lp.rightMargin = px(8);
             chips.addView(c, lp);
@@ -364,10 +371,10 @@ public final class Fenster {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = px(10);
         inhalt.addView(liste, lp);
-        zeigeKategorie(0, cs, liste);
+        zeigeKategorie(eintraege[0], 0, cs, liste);
     }
 
-    private void zeigeKategorie(int k, TextView[] chips, LinearLayout liste) {
+    private void zeigeKategorie(String[][] eintraege, int k, TextView[] chips, LinearLayout liste) {
         for (int i = 0; i < chips.length; i++) {
             boolean an = i == k;
             chips[i].setBackground(an ? new Glanz(chips[i], Glanz.VOLL, AKZENT, 20)
@@ -375,7 +382,7 @@ public final class Fenster {
             chips[i].setTextColor(an ? 0xFF0B0B10 : C_TEXT2);
         }
         liste.removeAllViews();
-        for (String[] e : Tipps.EINTRAEGE[k]) {
+        for (String[] e : eintraege) {
             LinearLayout karte = new LinearLayout(a);
             karte.setBackground(new Glanz(karte, Glanz.KARTE, AKZENT, 14));
             karte.setPadding(px(12), px(15), px(14), px(12));

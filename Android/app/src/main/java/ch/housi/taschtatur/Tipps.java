@@ -1,4 +1,4 @@
-// Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
+// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
 package ch.housi.taschtatur;
 
 /** Inhalt des Tipps-Fensters (P19: Kategorien, zuerst Allgemein). */
@@ -16,7 +16,7 @@ public final class Tipps {
                     {"↻", "Updates", "Einstellungen → Update → «Nach Updates suchen». Quelle ist das neueste Release auf github.com/housi666/Taschtatur. Nie automatisch laden oder installieren; vor dem Installieren wird die Prüfsumme (SHA-256) kontrolliert. «Automatisch prüfen» sucht beim Öffnen der App. Deine Einstellungen bleiben."},
                     {"⚠", "Erstes Update", "Android fragt einmal, ob Taschtatur Apps installieren darf («Installieren erlauben»). Google Play Protect kennt die App nicht und empfiehlt einen Scan – «Scan app» ist der sichere Weg."},
                     {"◎", "Mit KI erstellt", "Taschtatur ist von Housi, programmiert mit Claude (KI)."},
-                    {"Aa", "Schriften", "Logo-Schrift: Hypik von Matt Cole Wilson, https://mattcolewilson.com/resources. Text: Inter (rsms.me/inter), SIL Open Font License 1.1."},
+                    {"§", "Rechtstexte", "Datenschutz, Nutzung und Schriften (Hypik, Inter) stehen unter Hilfe → Rechtstexte."},
             },
             { // Tippen
                     {"@", "Zusatzzeichen", "Taste lange drücken, Finger zur Seite ziehen, loslassen. Beispiele: q → @, e → € é è, n → ñ, ? → ! ¿ ¡."},
@@ -27,6 +27,7 @@ public final class Tipps {
                     {"↵", "Enter", "Die Enter-Taste zeigt, was das Feld macht: Senden, Suchen, Weiter, Fertig oder neue Zeile."},
                     {"123", "Zahlen und Symbole", "«123?» öffnet die Symbolseite 1/3, die Seitentaste blättert zu 2/3 und 3/3 (Reiter Σ ❖ $ Xₙ Ñ Ⓝ). «1234» öffnet den grossen Zahlenblock. «ABC» führt zurück. Zahlen- und Telefonfelder öffnen direkt den Zahlenblock."},
                     {"😊", "Emojis", "Smiley-Taste öffnet die Emojis. Oben die Kategorien, das Raster lässt sich scrollen. Zuletzt benutzte Emojis stehen unter der Uhr."},
+                    {"👩", "Frauen und Hautfarben", "Unter 👋 Gesten und 👩 Frauen gibt es jedes Emoji ohne, mit heller und mit mittelheller Hautfarbe nebeneinander."},
                     {"⭐", "Emoji-Favoriten", "Emoji lange drücken: kommt zu den Favoriten (Stern oben in der Leiste). Nochmals lange drücken entfernt es."},
                     {"⌃", "Emojis ganz aufklappen", "Doppelpfeil ganz rechts in der Emoji-Leiste: Die Emoji-Seite wird fast doppelt so hoch. Nochmals antippen klappt sie zu."},
                     {"⚙", "Zahnrad", "Das Zahnrad rechts in der Pfeilreihe öffnet die Einstellungen."},
@@ -34,6 +35,7 @@ public final class Tipps {
             },
             { // Design
                     {"◐", "Vorlagen", "Eine Vorlage antippen setzt alle Farben auf einmal. Danach kannst du einzelne Farben weiter anpassen. Die Live-Vorschau zeigt alles sofort, du kannst darauf tippen."},
+                    {"↕", "Tastaturhöhe", "Unter Design → Tastaturhöhe die Tastatur von 80 bis 130 % grösser oder kleiner stellen. Die Vorschau zeigt es sofort."},
                     {"▣", "Akzent, Hintergrund, Tasten", "Akzent = Schrift, Tastenrand und Leuchten. Hintergrund = Fläche hinter den Tasten. Tasten = Farbe der Tastenflächen."},
                     {"≋", "Verläufe", "Akzent und Hintergrund können einfarbig sein oder ein Verlauf aus 2 bis 5 Farben. Unter «Eigener Verlauf» Farben antippen, mit + und − mehr oder weniger Farben."},
                     {"»", "Bewegung", "Langsam, Mittel oder Schnell lässt die Verläufe über die Tastatur fliessen. Wirkt nur bei Verläufen (mehr als eine Farbe) und läuft nur, solange die Tastatur sichtbar ist."},

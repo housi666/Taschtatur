@@ -1,4 +1,4 @@
-// Taschtatur v0.1.7.1 · Build 21 · 2026-12-02
+// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -77,6 +77,18 @@ public class KeyboardView extends View {
 
     private static final float UNITS = 11f;
     private static final float ROW_DP = 52f;
+    private float hoehe = 1f;            // Tastaturhoehe (Faktor, Einstellung 80–130 %)
+
+    private float reiheDp() { return ROW_DP * hoehe; }
+
+    /** Tastaturhoehe in Prozent (Schieberegler in den Einstellungen). */
+    public void setHoehe(int prozent) {
+        float f = Math.max(0.7f, Math.min(1.5f, prozent / 100f));
+        if (f == hoehe) return;
+        hoehe = f;
+        requestLayout();
+        invalidate();
+    }
     private static final int ROWS = 5;
     private static final long LONG_MS = 350;
     private static final long REPEAT_START_MS = 400;
@@ -245,7 +257,7 @@ public class KeyboardView extends View {
     private void baueShader() {
         int w = getWidth(), h = getHeight();
         if (w == 0) w = getResources().getDisplayMetrics().widthPixels;
-        if (h == 0) h = Math.round((ROW_DP * ROWS + 8) * dp);
+        if (h == 0) h = Math.round((reiheDp() * ROWS + 8) * dp);
         akzentShader = verlauf(design.akzent, 0, 0, w, 0);
         bgShader = verlauf(design.hintergrund, 0, 0, w, h);
         for (Paint p : new Paint[]{stroke, glow, text, hint, icon, akzentFill}) {
@@ -451,7 +463,7 @@ public class KeyboardView extends View {
 
     /** Hoehe des Tastenbereichs (ohne Werkzeugleiste und Pfeilreihe). */
     private float tastenH() {
-        float h = (ROW_DP * ROWS + 8) * dp;
+        float h = (reiheDp() * ROWS + 8) * dp;
         return modus == M_EMOJI && emojiGross ? h * EMOJI_GROSS : h;
     }
 
@@ -459,7 +471,7 @@ public class KeyboardView extends View {
     private float oben() { return pfeilreihe ? PFEIL_DP * dp : 0; }
 
     /** Normale Reihenhoehe (Buchstaben). */
-    private float normReihe() { return ROW_DP * dp; }
+    private float normReihe() { return reiheDp() * dp; }
 
     @Override
     protected void onMeasure(int wSpec, int hSpec) {
@@ -472,7 +484,7 @@ public class KeyboardView extends View {
         float gap = 2.5f * dp;
         float unit = (w - 2 * pad) / UNITS;
         float top = oben() + pad;
-        float bereich = (ROW_DP * ROWS + 8) * dp - 2 * pad;
+        float bereich = (reiheDp() * ROWS + 8) * dp - 2 * pad;
         float rowH = bereich / layout.size(); // Buchstaben 5, Symbolseiten 6, Zahlenblock 4 Reihen
         boolean emoji = layout == layouts[M_EMOJI];
         if (emoji) rowH = bereich / ROWS;
@@ -518,7 +530,7 @@ public class KeyboardView extends View {
         for (List<Key[]> l : layouts) ordne(l, w, h);
         ordneOben(w);
         float pad = 3 * dp;
-        float rowH = ((ROW_DP * ROWS + 8) * dp - 2 * pad) / ROWS;
+        float rowH = ((reiheDp() * ROWS + 8) * dp - 2 * pad) / ROWS;
         float top = oben() + pad;
         emojiLeiste.set(pad, top, w - pad, top + rowH);
         emojiRaster.set(pad, top + rowH, w - pad, h - pad - rowH);

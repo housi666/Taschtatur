@@ -1,4 +1,4 @@
-// Taschtatur v0.1.5.0 · Build 14 · 2026-12-01
+// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -13,6 +13,10 @@ public final class Prefs {
     public static final String VIBRATION = "vibration_modus";
     public static final String PFEILREIHE = "pfeilreihe";
     public static final String VORSCHAU = "tastenvorschau";
+    public static final String HOEHE = "tastaturhoehe";
+
+    /** Tastaturhoehe in Prozent, 80–130, Standard 100. */
+    public static int hoehe(Context c) { return get(c).getInt(HOEHE, 100); }
 
     public static boolean vorschau(Context c) { return get(c).getBoolean(VORSCHAU, true); }
 

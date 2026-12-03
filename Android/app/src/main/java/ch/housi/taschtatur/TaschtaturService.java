@@ -1,4 +1,4 @@
-// Taschtatur v0.1.7.0 · Build 20 · 2026-12-02
+// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -68,6 +68,7 @@ public class TaschtaturService extends InputMethodService implements KeyboardVie
             view.setDesign(Design.laden(this));
             view.setTastenVorschau(Prefs.vorschau(this));
             view.setPfeilreihe(Prefs.get(this).getBoolean(Prefs.PFEILREIHE, true));
+            view.setHoehe(Prefs.hoehe(this));
             // Zahlen-, Telefon- und Datumsfelder starten mit dem Zahlenblock «1234»
             int klasse = info.inputType & InputType.TYPE_MASK_CLASS;
             boolean zahlen = klasse == InputType.TYPE_CLASS_NUMBER || klasse == InputType.TYPE_CLASS_PHONE

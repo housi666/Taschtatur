@@ -1,4 +1,4 @@
-// Taschtatur v0.1.7.1 · Build 21 · 2026-12-02
+// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,12 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.1.8.0", "22", "03.12.2026", "Pre-Alpha",
+                    "neu|Weibliche Emojis: neue Kategorie 👩 Frauen",
+                    "neu|Helle Hautfarben bei Gesten, Menschen und Frauen",
+                    "neu|Tastaturhöhe 80–130 % per Schieberegler (Design)",
+                    "neu|Rechtstexte: Datenschutz, Nutzung, Schriften (Hilfe → Rechtstexte)",
+                    "intern|Pre-Alpha abgeschlossen"},
             {"0.1.7.1", "21", "02.12.2026", "Pre-Alpha",
                     "besser|Pfeilreihe neu angeordnet: ↑ ↓ ← → und rechts das Zahnrad"},
             {"0.1.7.0", "20", "02.12.2026", "Pre-Alpha",
