@@ -1,4 +1,4 @@
-Taschtatur v0.2.0.1 · Build 24 · 2026-12-04 · Alpha
+Taschtatur v0.2.0.2 · Build 25 · 2026-12-04 · Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -146,6 +146,7 @@ Gross:
 - 01.12.2026 Pre-Alpha v0.1.1.0: Grundtastatur, Einstellungs-App (Gerüst), bauen.bat, erste APK
 Mittel:
 Klein:
+- 04.12.2026 v0.2.0.2: Zurück bei Symbolen/Zahlenblock/Emojis führt zur Tastatur zurück (Housi)
 - 04.12.2026 v0.2.0.1: Emoji-Leiste: Favoriten vor Zuletzt (Housi)
 - 02.12.2026 v0.1.7.1: Pfeilreihe neu angeordnet: ↑ ↓ ← → ⚙ (Housi)
 - 02.12.2026 v0.1.7.0: Werkzeugleiste entfernt, Pfeilreihe fest (Ein/Aus in Einstellungen), Zahnrad statt Tab (Housi)

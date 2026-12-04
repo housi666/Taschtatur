@@ -1,8 +1,12 @@
-Taschtatur v0.2.0.1 · Build 24 · 2026-12-04
+Taschtatur v0.2.0.2 · Build 25 · 2026-12-04
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** ALPHA **
+
+v0.2.0.2 · Build 25 · 04.12.2026 --:--
+- besser: Zurück (Taste oder Wischgeste) bei offenen Symbolen, Zahlenblock oder Emojis führt zuerst
+  zur Tastatur zurück; erst das nächste Zurück schliesst sie. Bei Zahlenfeldern geht es zurück zum Zahlenblock. (Housi)
 
 v0.2.0.1 · Build 24 · 04.12.2026 --:--
 - besser: Emoji-Leiste: Favoriten ⭐ ganz links, danach Zuletzt 🕘 (Housi)

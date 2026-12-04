@@ -1,4 +1,4 @@
-// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
+// Taschtatur v0.2.0.2 · Build 25 · 2026-12-04
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -21,6 +21,8 @@ import android.widget.Toast;
 public class TaschtaturService extends InputMethodService implements KeyboardView.Listener {
 
     private KeyboardView view;
+    private int startModus = KeyboardView.M_ABC; // Modus beim Oeffnen des Feldes (Buchstaben oder Zahlenblock)
+    private boolean zurueckGefangen = false;
     private AudioManager audio;
     private Vibrator vibrator;
     private int tonModus = Prefs.WIE_HANDY;
@@ -56,6 +58,30 @@ public class TaschtaturService extends InputMethodService implements KeyboardVie
         return false; // auch quer nie Vollbild-Eingabe
     }
 
+    /**
+     * Zurueck (Taste oder Wischgeste): Sind Symbole, Zahlenblock oder Emojis offen, geht es zuerst
+     * zurueck zur Tastatur (Startmodus des Feldes). Erst danach schliesst Zurueck die Tastatur. (Housi 04.12.2026)
+     */
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_BACK && isInputViewShown() && view != null
+                && view.getModus() != startModus) {
+            zurueckGefangen = true;
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    public boolean onKeyUp(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_BACK && zurueckGefangen) {
+            zurueckGefangen = false;
+            if (view != null && !event.isCanceled()) view.setModus(startModus);
+            return true;
+        }
+        return super.onKeyUp(keyCode, event);
+    }
+
     @Override
     public void onStartInputView(EditorInfo info, boolean restarting) {
         super.onStartInputView(info, restarting);
@@ -73,7 +99,8 @@ public class TaschtaturService extends InputMethodService implements KeyboardVie
             int klasse = info.inputType & InputType.TYPE_MASK_CLASS;
             boolean zahlen = klasse == InputType.TYPE_CLASS_NUMBER || klasse == InputType.TYPE_CLASS_PHONE
                     || klasse == InputType.TYPE_CLASS_DATETIME;
-            if (!restarting) view.setModus(zahlen ? KeyboardView.M_ZAHL : KeyboardView.M_ABC);
+            startModus = zahlen ? KeyboardView.M_ZAHL : KeyboardView.M_ABC;
+            if (!restarting) view.setModus(startModus);
         }
         updateCaps();
     }
