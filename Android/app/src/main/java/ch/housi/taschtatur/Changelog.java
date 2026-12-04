@@ -1,4 +1,4 @@
-// Taschtatur v0.2.0.0 · Build 23 · 2026-12-04
+// Taschtatur v0.2.0.1 · Build 24 · 2026-12-04
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,8 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.2.0.1", "24", "04.12.2026", "Alpha",
+                    "besser|Emoji-Leiste: Favoriten ⭐ zuerst, danach Zuletzt 🕘"},
             {"0.2.0.0", "23", "04.12.2026", "Alpha",
                     "neu|Taschtatur ist jetzt in der Alpha: Pre-Alpha abgeschlossen, jetzt Tests im Alltag und Feinschliff"},
             {"0.1.8.0", "22", "03.12.2026", "Pre-Alpha",

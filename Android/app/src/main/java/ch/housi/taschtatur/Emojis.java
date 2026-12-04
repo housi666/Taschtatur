@@ -1,4 +1,4 @@
-// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
+// Taschtatur v0.2.0.1 · Build 24 · 2026-12-04
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -14,8 +14,8 @@ public final class Emojis {
 
     private Emojis() { }
 
-    public static final String[] SYMBOLE = {"🕘", "⭐", "😀", "👋", "👩", "❤️", "🐶", "🍔", "🚗", "⚽", "💡", "✅", "🏁"};
-    public static final String[] NAMEN = {"Zuletzt", "Favoriten", "Smileys", "Gesten", "Frauen", "Herzen", "Tiere", "Essen",
+    public static final String[] SYMBOLE = {"⭐", "🕘", "😀", "👋", "👩", "❤️", "🐶", "🍔", "🚗", "⚽", "💡", "✅", "🏁"};
+    public static final String[] NAMEN = {"Favoriten", "Zuletzt", "Smileys", "Gesten", "Frauen", "Herzen", "Tiere", "Essen",
             "Reisen", "Aktivität", "Objekte", "Symbole", "Flaggen"};
 
     // Hautfarben: hell und mittelhell (Fitzpatrick 1–2 und 3), Wunsch Housi 03.12.2026
@@ -69,8 +69,8 @@ public final class Emojis {
     }
 
     private static final String[] LISTEN = {
+            "", // Favoriten: aus den Einstellungen (zuerst, Wunsch Housi 04.12.2026)
             "", // Zuletzt: aus den Einstellungen
-            "", // Favoriten: aus den Einstellungen
             // Smileys
             "😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😙 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 "
                     + "🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 🤥 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 "
@@ -116,7 +116,7 @@ public final class Emojis {
                     + "🏁 🚩 🏳️‍🌈 🏴‍☠️",
     };
 
-    public static final int ZULETZT = 0, FAVORITEN = 1, SMILEYS = 2;
+    public static final int FAVORITEN = 0, ZULETZT = 1, SMILEYS = 2;
     private static final String K_FAVORITEN = "emoji_favoriten";
     private static final int MAX_ZULETZT = 32;
     private static final String K_ZULETZT = "emoji_zuletzt";

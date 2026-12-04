@@ -1,8 +1,11 @@
-Taschtatur v0.2.0.0 · Build 23 · 2026-12-04
+Taschtatur v0.2.0.1 · Build 24 · 2026-12-04
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** ALPHA **
+
+v0.2.0.1 · Build 24 · 04.12.2026 --:--
+- besser: Emoji-Leiste: Favoriten ⭐ ganz links, danach Zuletzt 🕘 (Housi)
 
 v0.2.0.0 · Build 23 · 04.12.2026 --:--
 - neu: Phasenwechsel zu Alpha (Freigabe Housi): Abzeichen «Alpha» in der App
