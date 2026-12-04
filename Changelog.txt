@@ -1,8 +1,17 @@
-Taschtatur v0.2.0.2 · Build 25 · 2026-12-04
+Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** ALPHA **
+
+v0.2.1.0 · Build 26 · 05.12.2026 --:--
+- neu: Eigene Designs: unter Design → Vorlagen mit «+ Speichern» unter einem Namen sichern;
+  erscheinen als eigene Vorlagen, lange drücken löscht (Idee 11, Housi)
+- neu: Sichern und Wiederherstellen: alle Einstellungen als Datei (Taschtatur_Sicherung.json)
+  ablegen und wieder einlesen (Idee 13, Housi)
+- besser: Tipps zu eigenen Designs und Sichern
+- intern: veroeffentlichen.ps1 löscht nach dem neuen Release ältere Releases auf GitHub,
+  nur das neueste bleibt online; Tags bleiben (Idee 14, Housi)
 
 v0.2.0.2 · Build 25 · 04.12.2026 --:--
 - besser: Zurück (Taste oder Wischgeste) bei offenen Symbolen, Zahlenblock oder Emojis führt zuerst

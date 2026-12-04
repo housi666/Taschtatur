@@ -1,4 +1,4 @@
-Taschtatur v0.2.0.2 · Build 25 · 2026-12-04 · Alpha
+Taschtatur v0.2.1.0 · Build 26 · 2026-12-05 · Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -103,6 +103,9 @@ GRUNDSÄTZE
 [x] Was du tippst, verlässt das Handy nie; Internet nur für die Update-Prüfung (seit v0.1.6.0) (C)
 [x] Update-Funktion nach P29 über GitHub-Releases housi666/Taschtatur (seit v0.1.6.0, ersetzt F8)
 [x] Öffentliches Repo housi666/Taschtatur, veroeffentlichen.bat (Code + Release) (Housi)
+[x] Nur das neueste Release bleibt online, ältere löscht veroeffentlichen.ps1 (Tags bleiben), v0.2.1.0
+[x] Eigene Designs unter einem Namen speichern, v0.2.1.0
+[x] Sichern und Wiederherstellen aller Einstellungen als Datei, v0.2.1.0
 [ ] Keine Werbung, kein Konto
 [x] APK per Doppelklick auf bauen.bat, Ablage in teilen\
 [ ] Ziel-Gerät: Samsung Galaxy XCover7
@@ -128,12 +131,12 @@ ZUKUNFT
 - Eigene Wortliste (lokal), falls später doch Vorschläge gewünscht
 - Einhandmodus
 - Zwischenablage-Verlauf
-- Eigene Designs unter einem Namen speichern (mehrere eigene Vorlagen)
 
 ==================================================
 ERLEDIGT
 ==================================================
 Gross:
+- 05.12.2026 v0.2.1.0: Eigene Designs, Sichern/Wiederherstellen, alte GitHub-Releases automatisch löschen (Ideen 11, 13, 14)
 - 04.12.2026 v0.2.0.0: Phasenwechsel zu Alpha (Housi)
 - 03.12.2026 v0.1.8.0: Pre-Alpha abgeschlossen: Tastaturhöhe, Rechtstexte, weibliche Emojis und helle Hautfarben
 - 02.12.2026 Online: öffentliches Repo github.com/housi666/Taschtatur, Releases v0.1.6.1 · Build 17 und v0.1.6.2 · Build 18;

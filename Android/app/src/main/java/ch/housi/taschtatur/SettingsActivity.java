@@ -1,4 +1,4 @@
-// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
+// Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -29,6 +29,9 @@ public class SettingsActivity extends Activity {
     private static final int F_SUPPORT = 0xFF8A1538;
     private static final int F_CHANGELOG = 0xFF2A6BFF;
     private static final int F_RECHT = 0xFF818CF8;   // Rechtstexte (wie Lyricster s-terms)
+    private static final int F_SPEICHERN = 0xFF22B04A; // Speichern = gruen (wie StageMate)
+    private static final int F_SICHERN = 0xFF2A6BFF;   // Sichern (Export) = blau
+    private static final int F_LADEN_DATEI = 0xFF9040F0; // Wiederherstellen (Import) = violett
 
     private static final int C_TEXT = 0xFFF2F3F7;
     private static final int C_GEDAEMPFT = 0xFF6B6E7B;
@@ -110,6 +113,29 @@ public class SettingsActivity extends Activity {
         hlp.topMargin = px(10);
         col.addView(handy, hlp);
 
+        // Sichern und Wiederherstellen (Datei, Android-Dateiauswahl)
+        abschnitt(col, "Sichern");
+        LinearLayout sreihe = new LinearLayout(this);
+        GlanzKnopf sichern = new GlanzKnopf(this, "Sichern", F_SICHERN);
+        GlanzKnopf zurueck = new GlanzKnopf(this, "Wiederherstellen", F_LADEN_DATEI);
+        LinearLayout.LayoutParams s1 = new LinearLayout.LayoutParams(0, -2, 1f);
+        s1.rightMargin = px(8);
+        sichern.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        zurueck.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        sreihe.addView(sichern, s1);
+        sreihe.addView(zurueck, new LinearLayout.LayoutParams(0, -2, 1f));
+        col.addView(sreihe, new LinearLayout.LayoutParams(-1, -2));
+        sichern.setOnClickListener(v -> {
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("application/json").putExtra(Intent.EXTRA_TITLE, Sicherung.DATEINAME);
+            startActivityForResult(i, RC_SICHERN);
+        });
+        zurueck.setOnClickListener(v -> {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("*/*");
+            startActivityForResult(i, RC_LADEN);
+        });
+
         // Update (P29)
         abschnitt(col, "Update");
         baueUpdate(col);
@@ -150,6 +176,47 @@ public class SettingsActivity extends Activity {
         setContentView(sv);
         if (Updater.AKTION_STATUS.equals(getIntent().getAction())) Updater.get(this).statusAuswerten(this, getIntent());
         else if (Prefs.get(this).getBoolean(K_UPDATE_AUTO, false)) Updater.get(this).pruefen();
+    }
+
+    private static final int RC_SICHERN = 41, RC_LADEN = 42;
+
+    /** Rueckkehr aus der Android-Dateiauswahl: Sicherung schreiben bzw. einlesen. */
+    @Override
+    protected void onActivityResult(int rc, int ergebnis, Intent daten) {
+        super.onActivityResult(rc, ergebnis, daten);
+        if (ergebnis != RESULT_OK || daten == null || daten.getData() == null) return;
+        android.net.Uri uri = daten.getData();
+        try {
+            if (rc == RC_SICHERN) {
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    out.write(Sicherung.alsJson(this).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                }
+                android.widget.Toast.makeText(this, "Gesichert", android.widget.Toast.LENGTH_SHORT).show();
+            } else if (rc == RC_LADEN) {
+                StringBuilder sb = new StringBuilder();
+                try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(
+                        getContentResolver().openInputStream(uri), java.nio.charset.StandardCharsets.UTF_8))) {
+                    String z;
+                    while ((z = r.readLine()) != null) sb.append(z).append('\n');
+                }
+                String text = sb.toString();
+                Fenster.frage(this, "Wiederherstellen", "Alle Einstellungen durch die Sicherung ersetzen?",
+                        "Wiederherstellen", F_LADEN_DATEI, () -> {
+                            try {
+                                int n = Sicherung.ausJson(this, text);
+                                android.widget.Toast.makeText(this, n + " Einstellungen wiederhergestellt",
+                                        android.widget.Toast.LENGTH_SHORT).show();
+                                recreate(); // App neu aufbauen, damit alles die neuen Werte zeigt
+                            } catch (Exception e) {
+                                android.widget.Toast.makeText(this, "Keine gültige Taschtatur-Sicherung",
+                                        android.widget.Toast.LENGTH_LONG).show();
+                            }
+                        });
+            }
+        } catch (Exception e) {
+            android.widget.Toast.makeText(this, "Datei konnte nicht gelesen oder geschrieben werden",
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     @Override
@@ -377,7 +444,13 @@ public class SettingsActivity extends Activity {
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout reihe = new LinearLayout(this);
         hs.addView(reihe);
-        for (Design.Vorlage v : Design.vorlagen()) {
+        // Fertige Vorlagen, danach eigene Designs (lange druecken = loeschen), zuletzt «+ Speichern»
+        java.util.List<Design.Vorlage> alleVorlagen = new java.util.ArrayList<>(java.util.Arrays.asList(Design.vorlagen()));
+        int fertige = alleVorlagen.size();
+        alleVorlagen.addAll(Design.eigene(this));
+        for (int i = 0; i < alleVorlagen.size(); i++) {
+            Design.Vorlage v = alleVorlagen.get(i);
+            boolean eigenes = i >= fertige;
             LinearLayout karte = new LinearLayout(this);
             karte.setOrientation(LinearLayout.VERTICAL);
             karte.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -386,14 +459,34 @@ public class SettingsActivity extends Activity {
             m.setGewaehlt(Design.gleich(v.design.akzent, design.akzent)
                     && Design.gleich(v.design.hintergrund, design.hintergrund) && v.design.taste == design.taste);
             m.setOnClickListener(x -> setzeDesign(v.design.kopie()));
+            if (eigenes) {
+                m.setOnLongClickListener(x -> {
+                    Fenster.frage(this, "Design löschen", "«" + v.name + "» löschen?", "Löschen", Fenster.F_LOESCHEN, () -> {
+                        Design.eigenesLoeschen(this, v.name);
+                        designNeu();
+                    });
+                    return true;
+                });
+            }
             karte.addView(m, new LinearLayout.LayoutParams(px(104), px(64)));
-            TextView n = text(v.name, 12, C_TEXT2, true);
+            TextView n = text(v.name, 12, eigenes ? GlanzKnopf.AKZENT : C_TEXT2, true);
             n.setGravity(Gravity.CENTER);
+            n.setSingleLine(true);
+            n.setEllipsize(android.text.TextUtils.TruncateAt.END);
             karte.addView(n, new LinearLayout.LayoutParams(px(104), -2));
             LinearLayout.LayoutParams klp = new LinearLayout.LayoutParams(-2, -2);
             klp.rightMargin = px(10);
             reihe.addView(karte, klp);
         }
+        GlanzKnopf plus = new GlanzKnopf(this, "+\nSpeichern", F_SPEICHERN);
+        plus.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        plus.setPadding(0, 0, 0, 0);
+        plus.setOnClickListener(x -> Fenster.nameEingeben(this, "Design speichern",
+                "Mein Design " + (Design.eigene(this).size() + 1), name -> {
+                    Design.eigenesSpeichern(this, name, design);
+                    designNeu();
+                }));
+        reihe.addView(plus, new LinearLayout.LayoutParams(px(104), px(64)));
         LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(-1, -2);
         hlp.topMargin = px(8);
         designTeil.addView(hs, hlp);

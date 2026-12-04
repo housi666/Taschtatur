@@ -1,4 +1,4 @@
-// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
+// Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -120,11 +120,18 @@ public final class Fenster {
 
     /** Knopfleiste unten: Abbrechen | Uebernehmen. */
     private void abbrechenUebernehmen(Runnable uebernehmen) {
+        abbrechenUnd("Übernehmen", F_UEBERNEHMEN, uebernehmen);
+    }
+
+    static final int F_LOESCHEN = 0xFFFF4D4D;
+
+    /** Knopfleiste unten: Abbrechen | eigener Knopf (Text und Funktionsfarbe). */
+    private void abbrechenUnd(String text, int farbe, Runnable aktion) {
         LinearLayout reihe = new LinearLayout(a);
         GlanzKnopf ab = new GlanzKnopf(a, "Abbrechen", F_ABBRECHEN);
         ab.setOnClickListener(v -> dialog.dismiss());
-        GlanzKnopf ok = new GlanzKnopf(a, "Übernehmen", F_UEBERNEHMEN);
-        ok.setOnClickListener(v -> { uebernehmen.run(); dialog.dismiss(); });
+        GlanzKnopf ok = new GlanzKnopf(a, text, farbe);
+        ok.setOnClickListener(v -> { aktion.run(); dialog.dismiss(); });
         LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, -2, 1f);
         l1.rightMargin = px(8);
         reihe.addView(ab, l1);
@@ -142,6 +149,43 @@ public final class Fenster {
         lp.bottomMargin = px(8);
         t.setLayoutParams(lp);
         return t;
+    }
+
+    // ------------------------------------------------------------------ Name eingeben, Rueckfrage
+
+    public interface TextZiel { void text(String s); }
+
+    /** Name eingeben (z. B. fuer ein eigenes Design). Leerer Name wird nicht uebernommen. */
+    public static void nameEingeben(Activity a, String titel, String vorschlag, TextZiel ziel) {
+        Fenster f = new Fenster(a, titel, null, false);
+        final android.widget.EditText feld = new android.widget.EditText(a);
+        feld.setText(vorschlag);
+        feld.setSelectAllOnFocus(true);
+        feld.setSingleLine(true);
+        feld.setTextColor(C_TEXT);
+        feld.setHintTextColor(C_GEDAEMPFT);
+        feld.setHint("Name");
+        feld.setTypeface(f.semi);
+        feld.setBackground(new Glanz(feld, Glanz.KARTE, AKZENT, 10));
+        feld.setPadding(f.px(14), f.px(12), f.px(14), f.px(12));
+        feld.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        f.inhalt.addView(feld, new LinearLayout.LayoutParams(-1, -2));
+        f.abbrechenUnd("Speichern", F_UEBERNEHMEN, () -> {
+            String s = feld.getText().toString().trim();
+            if (!s.isEmpty()) ziel.text(s);
+        });
+        f.zeige();
+        feld.requestFocus();
+    }
+
+    /** Rueckfrage mit eigenem Knopf (z. B. «Löschen» in Rot). */
+    public static void frage(Activity a, String titel, String text, String knopf, int farbe, Runnable ja) {
+        Fenster f = new Fenster(a, titel, null, false);
+        TextView t = f.text(text, 15, C_TEXT2, false);
+        t.setLineSpacing(0, 1.2f);
+        f.inhalt.addView(t);
+        f.abbrechenUnd(knopf, farbe, ja);
+        f.zeige();
     }
 
     // ------------------------------------------------------------------ Farbwahl

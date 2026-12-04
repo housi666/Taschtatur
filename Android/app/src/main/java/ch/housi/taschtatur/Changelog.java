@@ -1,4 +1,4 @@
-// Taschtatur v0.2.0.2 · Build 25 · 2026-12-04
+// Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,10 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.2.1.0", "26", "05.12.2026", "Alpha",
+                    "neu|Eigene Designs: unter Vorlagen mit «+ Speichern» unter einem Namen sichern, lange drücken zum Löschen",
+                    "neu|Sichern und Wiederherstellen: alle Einstellungen als Datei ablegen und wieder einlesen",
+                    "intern|Veröffentlichen löscht ältere Releases auf GitHub, nur das neueste bleibt online"},
             {"0.2.0.2", "25", "04.12.2026", "Alpha",
                     "besser|Zurück bei offenen Symbolen, Zahlenblock oder Emojis führt zur Tastatur zurück, erst danach schliesst sie"},
             {"0.2.0.1", "24", "04.12.2026", "Alpha",

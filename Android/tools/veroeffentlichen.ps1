@@ -1,4 +1,4 @@
-﻿# Taschtatur v0.1.6.0 · Build 16 · 2026-12-01
+﻿# Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
 # Veröffentlicht auf GitHub (housi666/Taschtatur): Code pushen und neues Release mit der APK aus teilen\.
 # Aufruf über veroeffentlichen.bat. Vorher bauen.bat ausführen.
 # Das Release heisst vX.Y.Z.R-BuildN; der Text kommt aus Changelog.txt.
@@ -53,6 +53,17 @@ try {
     if ($LASTEXITCODE -eq 0) { throw "Release $tag gibt es schon. Zuerst Version oder Build erhöhen." }
     & $gh release create $tag $apk --repo $repo --title "Taschtatur v$ver · Build $bld" --notes-file $notes --latest
     if ($LASTEXITCODE -ne 0) { throw 'Release konnte nicht erstellt werden.' }
+
+    # 6. Ältere Releases löschen, nur das neueste bleibt online (Entscheid Housi 05.12.2026).
+    #    Die Tags bleiben als Geschichte im Repo erhalten (kein --cleanup-tag).
+    $alte = & $gh release list --repo $repo --limit 200 --json tagName --jq '.[].tagName' 2>$null
+    foreach ($t in $alte) {
+        $t = "$t".Trim()
+        if ($t -and $t -ne $tag) {
+            & $gh release delete $t --repo $repo --yes 2>$null
+            if ($LASTEXITCODE -eq 0) { Write-Host "Altes Release gelöscht: $t" }
+        }
+    }
     $ErrorActionPreference = 'Stop'
     Write-Host ''
     Write-Host "Fertig: https://github.com/$repo/releases/tag/$tag" -ForegroundColor Green

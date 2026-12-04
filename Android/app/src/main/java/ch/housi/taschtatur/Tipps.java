@@ -1,4 +1,4 @@
-// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
+// Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
 package ch.housi.taschtatur;
 
 /** Inhalt des Tipps-Fensters (P19: Kategorien, zuerst Allgemein). */
@@ -35,6 +35,8 @@ public final class Tipps {
             },
             { // Design
                     {"◐", "Vorlagen", "Eine Vorlage antippen setzt alle Farben auf einmal. Danach kannst du einzelne Farben weiter anpassen. Die Live-Vorschau zeigt alles sofort, du kannst darauf tippen."},
+                    {"+", "Eigene Designs", "Unter Vorlagen ganz rechts «+ Speichern» antippen und einen Namen geben. Das Design erscheint als eigene Vorlage. Gleicher Name überschreibt. Lange drücken löscht es."},
+                    {"⇩", "Sichern", "«Sichern» legt alle Einstellungen (Design, eigene Designs, Ton, Vibration, Emoji-Favoriten) als Datei ab, z. B. in Downloads oder Google Drive. «Wiederherstellen» liest sie wieder ein, z. B. auf einem neuen Handy."},
                     {"↕", "Tastaturhöhe", "Unter Design → Tastaturhöhe die Tastatur von 80 bis 130 % grösser oder kleiner stellen. Die Vorschau zeigt es sofort."},
                     {"▣", "Akzent, Hintergrund, Tasten", "Akzent = Schrift, Tastenrand und Leuchten. Hintergrund = Fläche hinter den Tasten. Tasten = Farbe der Tastenflächen."},
                     {"≋", "Verläufe", "Akzent und Hintergrund können einfarbig sein oder ein Verlauf aus 2 bis 5 Farben. Unter «Eigener Verlauf» Farben antippen, mit + und − mehr oder weniger Farben."},

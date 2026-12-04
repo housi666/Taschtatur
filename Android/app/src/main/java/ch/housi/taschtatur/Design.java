@@ -1,4 +1,4 @@
-// Taschtatur v0.1.2.0 · Build 10 · 2026-12-01
+// Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -126,6 +126,57 @@ public final class Design {
                 .putBoolean(K_LEUCHTEN, leuchten)
                 .putInt(K_BEWEGUNG, bewegung)
                 .apply();
+    }
+
+    // ------------------------------------------------------------------ Eigene Designs (Wunsch Housi 05.12.2026)
+
+    private static final String K_EIGENE = "design_eigene";
+
+    /** Eigene, unter einem Namen gespeicherte Designs (JSON-Liste in den Einstellungen). */
+    public static java.util.List<Vorlage> eigene(Context c) {
+        java.util.List<Vorlage> l = new java.util.ArrayList<>();
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(Prefs.get(c).getString(K_EIGENE, "[]"));
+            Design s = standard();
+            for (int i = 0; i < a.length(); i++) {
+                org.json.JSONObject o = a.getJSONObject(i);
+                l.add(new Vorlage(o.getString("name"), new Design(
+                        lese(o.optString("akzent"), s.akzent), lese(o.optString("hintergrund"), s.hintergrund),
+                        o.optInt("taste", s.taste), o.optBoolean("leuchten", true), o.optInt("bewegung", 0))));
+            }
+        } catch (Exception ignored) { }
+        return l;
+    }
+
+    private static void eigeneSchreiben(Context c, java.util.List<Vorlage> l) {
+        org.json.JSONArray a = new org.json.JSONArray();
+        try {
+            for (Vorlage v : l) {
+                org.json.JSONObject o = new org.json.JSONObject();
+                o.put("name", v.name);
+                o.put("akzent", schreibe(v.design.akzent));
+                o.put("hintergrund", schreibe(v.design.hintergrund));
+                o.put("taste", v.design.taste);
+                o.put("leuchten", v.design.leuchten);
+                o.put("bewegung", v.design.bewegung);
+                a.put(o);
+            }
+        } catch (Exception ignored) { }
+        Prefs.get(c).edit().putString(K_EIGENE, a.toString()).apply();
+    }
+
+    /** Unter diesem Namen speichern; gleicher Name (ohne Gross/Klein) wird ueberschrieben. */
+    public static void eigenesSpeichern(Context c, String name, Design d) {
+        java.util.List<Vorlage> l = eigene(c);
+        for (int i = l.size() - 1; i >= 0; i--) if (l.get(i).name.equalsIgnoreCase(name)) l.remove(i);
+        l.add(new Vorlage(name, d.kopie()));
+        eigeneSchreiben(c, l);
+    }
+
+    public static void eigenesLoeschen(Context c, String name) {
+        java.util.List<Vorlage> l = eigene(c);
+        for (int i = l.size() - 1; i >= 0; i--) if (l.get(i).name.equals(name)) l.remove(i);
+        eigeneSchreiben(c, l);
     }
 
     public static String hex(int c) { return String.format("#%06X", c & 0xFFFFFF); }
