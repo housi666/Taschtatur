@@ -1,4 +1,4 @@
-// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
+// Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -94,7 +94,9 @@ public class TaschtaturService extends InputMethodService implements KeyboardVie
             view.setDesign(Design.laden(this));
             view.setTastenVorschau(Prefs.vorschau(this));
             view.setPfeilreihe(Prefs.get(this).getBoolean(Prefs.PFEILREIHE, true));
-            view.setHoehe(Prefs.hoehe(this));
+            boolean quer = getResources().getConfiguration().orientation
+                    == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+            view.setHoehe(quer ? Prefs.hoeheQuer(this) : Prefs.hoehe(this));
             // Zahlen-, Telefon- und Datumsfelder starten mit dem Zahlenblock «1234»
             int klasse = info.inputType & InputType.TYPE_MASK_CLASS;
             boolean zahlen = klasse == InputType.TYPE_CLASS_NUMBER || klasse == InputType.TYPE_CLASS_PHONE
@@ -161,6 +163,23 @@ public class TaschtaturService extends InputMethodService implements KeyboardVie
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
         sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+    }
+
+    /** Loeschen gehalten: das Wort vor der Schreibmarke samt Leerzeichen davor loeschen. */
+    @Override
+    public void onDeleteWort() {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        CharSequence markiert = ic.getSelectedText(0);
+        CharSequence vor = ic.getTextBeforeCursor(100, 0);
+        if ((markiert != null && markiert.length() > 0) || vor == null || vor.length() == 0) {
+            sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL); // Markierung oder Feld ohne Textzugriff
+            return;
+        }
+        int i = vor.length();
+        while (i > 0 && Character.isWhitespace(vor.charAt(i - 1))) i--;
+        while (i > 0 && !Character.isWhitespace(vor.charAt(i - 1))) i--;
+        ic.deleteSurroundingText(vor.length() - i, 0);
     }
 
     @Override

@@ -1,4 +1,4 @@
-// Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
+// Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -500,29 +500,37 @@ public class SettingsActivity extends Activity {
                 });
     }
 
-    /** Tastaturhoehe 80–130 % per Schieberegler, Vorschau aendert sich sofort. */
+    /** Tastaturhoehe hoch und quer per Schieberegler, Vorschau aendert sich sofort. */
     private void baueHoehe(LinearLayout col) {
+        hoeheRegler(col, "Tastaturhöhe", Prefs.HOEHE, Prefs.MIN_HOCH, Prefs.hoehe(this), false);
+        hoeheRegler(col, "Tastaturhöhe quer", Prefs.HOEHE_QUER, Prefs.MIN_QUER, Prefs.hoeheQuer(this), true);
+    }
+
+    /** Ein Regler von min bis 130 % in 5er-Schritten. Quer: Vorschau nur waehrend des Ziehens. */
+    private void hoeheRegler(LinearLayout col, String titel, String schluessel, int min, int aktuell, boolean quer) {
         LinearLayout kopf = new LinearLayout(this);
         kopf.setGravity(Gravity.CENTER_VERTICAL);
-        kopf.addView(text("Tastaturhöhe", 15, C_TEXT, true), new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView wert = text(Prefs.hoehe(this) + " %", 15, GlanzKnopf.AKZENT, true);
+        kopf.addView(text(titel, 15, C_TEXT, true), new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView wert = text(aktuell + " %", 15, GlanzKnopf.AKZENT, true);
         kopf.addView(wert);
         col.addView(kopf);
         android.widget.SeekBar regler = new android.widget.SeekBar(this);
-        regler.setMax(10); // 80 … 130 in 5er-Schritten
-        regler.setProgress((Prefs.hoehe(this) - 80) / 5);
+        regler.setMax((Prefs.MAX_HOEHE - min) / 5);
+        regler.setProgress((aktuell - min) / 5);
         android.content.res.ColorStateList pink = android.content.res.ColorStateList.valueOf(GlanzKnopf.AKZENT);
         regler.setProgressTintList(pink);
         regler.setThumbTintList(pink);
         regler.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(android.widget.SeekBar s, int p, boolean vomFinger) {
-                int prozent = 80 + p * 5;
+                int prozent = min + p * 5;
                 wert.setText(prozent + " %");
-                Prefs.get(SettingsActivity.this).edit().putInt(Prefs.HOEHE, prozent).apply();
+                Prefs.get(SettingsActivity.this).edit().putInt(schluessel, prozent).apply();
                 vorschau.setHoehe(prozent);
             }
             @Override public void onStartTrackingTouch(android.widget.SeekBar s) { }
-            @Override public void onStopTrackingTouch(android.widget.SeekBar s) { }
+            @Override public void onStopTrackingTouch(android.widget.SeekBar s) {
+                if (quer) vorschau.setHoehe(Prefs.hoehe(SettingsActivity.this)); // Vorschau ist hochkant
+            }
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = px(6);

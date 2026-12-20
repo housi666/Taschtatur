@@ -1,4 +1,4 @@
-// Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
+// Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
 package ch.housi.taschtatur;
 
 /** Inhalt des Tipps-Fensters (P19: Kategorien, zuerst Allgemein). */
@@ -22,7 +22,7 @@ public final class Tipps {
                     {"@", "Zusatzzeichen", "Taste lange drücken, Finger zur Seite ziehen, loslassen. Beispiele: q → @, e → € é è, n → ñ, ? → ! ¿ ¡."},
                     {"⇧", "Grossbuchstaben", "Umschalttaste einmal: nächster Buchstabe gross. Zweimal schnell: Feststelltaste (Strich unter dem Pfeil)."},
                     {"Aa", "Satzanfang", "Am Satzanfang schaltet Taschtatur selbst auf gross, wenn das Textfeld das wünscht."},
-                    {"⌫", "Löschen", "Löschen-Taste halten: löscht fortlaufend, bis du loslässt."},
+                    {"⌫", "Löschen", "Antippen löscht ein Zeichen. Löschen-Taste halten löscht Wort für Wort, bis du loslässt."},
                     {"f", "Tastenvorschau", "Beim Tippen erscheint die gedrückte Taste gross über dem Finger. Ein/Aus unter Einstellungen → Design."},
                     {"↵", "Enter", "Die Enter-Taste zeigt, was das Feld macht: Senden, Suchen, Weiter, Fertig oder neue Zeile."},
                     {"123", "Zahlen und Symbole", "«123?» öffnet die Symbolseite 1/3, die Seitentaste blättert zu 2/3 und 3/3 (Reiter Σ ❖ $ Xₙ Ñ Ⓝ). «1234» öffnet den grossen Zahlenblock. «ABC» führt zurück. Zahlen- und Telefonfelder öffnen direkt den Zahlenblock."},
@@ -37,7 +37,7 @@ public final class Tipps {
                     {"◐", "Vorlagen", "Eine Vorlage antippen setzt alle Farben auf einmal. Danach kannst du einzelne Farben weiter anpassen. Die Live-Vorschau zeigt alles sofort, du kannst darauf tippen."},
                     {"+", "Eigene Designs", "Unter Vorlagen ganz rechts «+ Speichern» antippen und einen Namen geben. Das Design erscheint als eigene Vorlage. Gleicher Name überschreibt. Lange drücken löscht es."},
                     {"⇩", "Sichern", "«Sichern» legt alle Einstellungen (Design, eigene Designs, Ton, Vibration, Emoji-Favoriten) als Datei ab, z. B. in Downloads oder Google Drive. «Wiederherstellen» liest sie wieder ein, z. B. auf einem neuen Handy."},
-                    {"↕", "Tastaturhöhe", "Unter Design → Tastaturhöhe die Tastatur von 80 bis 130 % grösser oder kleiner stellen. Die Vorschau zeigt es sofort."},
+                    {"↕", "Tastaturhöhe", "Unter Design → Tastaturhöhe die Tastatur von 80 bis 130 % grösser oder kleiner stellen. «Tastaturhöhe quer» gilt, wenn das Handy quer liegt (60 bis 130 %), damit mehr vom Text sichtbar bleibt. Die Vorschau zeigt es beim Ziehen."},
                     {"▣", "Akzent, Hintergrund, Tasten", "Akzent = Schrift, Tastenrand und Leuchten. Hintergrund = Fläche hinter den Tasten. Tasten = Farbe der Tastenflächen."},
                     {"≋", "Verläufe", "Akzent und Hintergrund können einfarbig sein oder ein Verlauf aus 2 bis 5 Farben. Unter «Eigener Verlauf» Farben antippen, mit + und − mehr oder weniger Farben."},
                     {"»", "Bewegung", "Langsam, Mittel oder Schnell lässt die Verläufe über die Tastatur fliessen. Wirkt nur bei Verläufen (mehr als eine Farbe) und läuft nur, solange die Tastatur sichtbar ist."},

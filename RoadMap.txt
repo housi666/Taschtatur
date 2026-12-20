@@ -1,4 +1,4 @@
-Taschtatur v0.2.2.0 · Build 28 · 2026-12-20 · Alpha
+Taschtatur v0.2.3.0 · Build 29 · 2026-12-20 · Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -18,7 +18,8 @@ FAHRPLAN
 [x] Pre-Alpha abgeschlossen (03.12.2026)
 [x] Phasenwechsel Alpha, v0.2.0.0 (Freigabe Housi 04.12.2026)
 [x] Emoji-Seite (vorgezogen) – v0.1.3.0 (01.12.2026)
-[ ] Alpha: Feinschliff, Tests auf dem XCover7 (u. a. ob Taschtatur nach einem Update Standard-Tastatur bleibt)
+[ ] Alpha: Feinschliff, Tests auf dem XCover7 im Alltag
+[x] Alpha: Nach einem Update bleibt Taschtatur eingeschaltet und Standard-Tastatur (XCover7, Build 28, 20.12.2026)
 [ ] Beta / Prerelease / Release 1.0.0
 
 ==================================================
@@ -64,7 +65,7 @@ BUCHSTABEN (QWERTZ Deutsch Schweiz, ohne ß – F4)
     (123? und Emoji seit v0.1.3.0 aktiv)
 [x] Umschalttaste: einmal = ein Grossbuchstabe, doppelt = Feststelltaste (C)
 [x] Grossschreibung am Satzanfang, wenn das Textfeld es wünscht (C)
-[x] Löschen-Taste wiederholt beim Halten (C)
+[x] Löschen-Taste halten löscht Wort für Wort (seit v0.2.3.0, Housi)
 [x] Tastenvorschau: gedrückte Taste gross darüber, Ein/Aus (Housi, v0.1.6.1)
 [x] Enter passt sich dem Textfeld an (Senden, Suchen, Weiter, Fertig, Los) (C)
 
@@ -98,6 +99,7 @@ Tippen (F5, seit v0.1.1.1 je «Wie Handy | Ein | Aus»):
 [x] Vibration ein/aus (unabhängig)
 Grösse (F6):
 [x] Tastaturhöhe einstellbar 80–130 % (Schieberegler mit Vorschau) (C), v0.1.8.0
+[x] Eigene Tastaturhöhe im Querformat 60–130 %, v0.2.3.0 (Housi)
 
 GRUNDSÄTZE
 [x] Was du tippst, verlässt das Handy nie; Internet nur für die Update-Prüfung (seit v0.1.6.0) (C)
@@ -136,6 +138,8 @@ ZUKUNFT
 ERLEDIGT
 ==================================================
 Gross:
+- 20.12.2026 v0.2.3.0: Löschen halten = wortweise, Tastaturhöhe quer, Signatur-Schlüssel gesichert (Ideen 7, 8)
+- 20.12.2026 XCover7: Build 28 per Browser installiert, Play Protect «anscheinend sicher», bleibt Standard-Tastatur (Housi)
 - 20.12.2026 v0.2.2.0: Update über den Browser, Berechtigung «Apps installieren» entfernt (Play Protect, Housi)
 - 20.12.2026 v0.2.1.1: Code aufgeräumt, Reste der Werkzeugleiste und unbenutzte Funktionen entfernt (Housi)
 - 05.12.2026 v0.2.1.0: Eigene Designs, Sichern/Wiederherstellen, alte GitHub-Releases automatisch löschen (Ideen 11, 13, 14)

@@ -1,4 +1,4 @@
-// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
+// Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -15,8 +15,14 @@ public final class Prefs {
     public static final String VORSCHAU = "tastenvorschau";
     public static final String HOEHE = "tastaturhoehe";
 
-    /** Tastaturhoehe in Prozent, 80–130, Standard 100. */
+    public static final String HOEHE_QUER = "tastaturhoehe_quer";
+    public static final int MIN_HOCH = 80, MIN_QUER = 60, MAX_HOEHE = 130;
+
+    /** Tastaturhoehe hochkant in Prozent, 80–130, Standard 100. */
     public static int hoehe(Context c) { return get(c).getInt(HOEHE, 100); }
+
+    /** Tastaturhoehe im Querformat in Prozent, 60–130, Standard 80 (Wunsch Housi 20.12.2026). */
+    public static int hoeheQuer(Context c) { return get(c).getInt(HOEHE_QUER, 80); }
 
     public static boolean vorschau(Context c) { return get(c).getBoolean(VORSCHAU, true); }
 

@@ -1,8 +1,15 @@
-Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
+Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** ALPHA **
+
+v0.2.3.0 · Build 29 · 20.12.2026 --:--
+- neu: Löschen-Taste halten löscht Wort für Wort (ein Wort alle 0,25 s); antippen löscht weiter ein Zeichen (Housi)
+- neu: Tastaturhöhe quer: eigener Regler fürs Querformat, 60–130 %, Standard 80 % (Idee 7, Housi)
+- besser: Tipps zu Löschen und Tastaturhöhe
+- intern: Debug-Signaturschlüssel nach Schluessel\debug.keystore gesichert (nicht im Repo); build.gradle
+  signiert damit, so bleiben Updates auch auf einem neuen PC möglich (Idee 8, Housi)
 
 v0.2.2.0 · Build 28 · 20.12.2026 --:--
 - besser: Update über den Browser (Housi): «Herunterladen» öffnet die APK von GitHub im Browser,

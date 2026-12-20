@@ -1,4 +1,4 @@
-// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
+// Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -39,6 +39,7 @@ public class KeyboardView extends View {
     public interface Listener {
         void onText(String text);
         void onDelete();
+        void onDeleteWort();
         void onEnter();
         void onHinweis(String text);
         void onFeedback(int type);
@@ -80,7 +81,7 @@ public class KeyboardView extends View {
 
     /** Tastaturhoehe in Prozent (Schieberegler in den Einstellungen). */
     public void setHoehe(int prozent) {
-        float f = Math.max(0.7f, Math.min(1.5f, prozent / 100f));
+        float f = Math.max(0.6f, Math.min(1.3f, prozent / 100f));
         if (f == hoehe) return;
         hoehe = f;
         requestLayout();
@@ -90,6 +91,7 @@ public class KeyboardView extends View {
     private static final long LONG_MS = 350;
     private static final long REPEAT_START_MS = 400;
     private static final long REPEAT_MS = 55;
+    private static final long REPEAT_WORT_MS = 250;  // Loeschen halten: ein Wort alle 250 ms
     private static final long DOUBLE_TAP_MS = 350;
     private static final long BILD_MS = 33;          // Bewegung: ca. 30 Bilder/s (schont den Akku)
     private static final int EMOJI_SPALTEN = 8;
@@ -193,10 +195,11 @@ public class KeyboardView extends View {
         @Override public void run() {
             if (repeatPtrId < 0 || repeatKey == null) return;
             if (listener != null) {
-                if (repeatKey.type == K_DEL) listener.onDelete(); else listener.onAktion(repeatKey.type);
+                // Loeschen halten: wortweise (Wunsch Housi 20.12.2026); Pfeiltasten Zeichen fuer Zeichen
+                if (repeatKey.type == K_DEL) listener.onDeleteWort(); else listener.onAktion(repeatKey.type);
                 listener.onFeedback(repeatKey.type);
             }
-            handler.postDelayed(this, repeatKey.type == K_DEL ? REPEAT_MS : REPEAT_MS + 25);
+            handler.postDelayed(this, repeatKey.type == K_DEL ? REPEAT_WORT_MS : REPEAT_MS + 25);
         }
     };
 

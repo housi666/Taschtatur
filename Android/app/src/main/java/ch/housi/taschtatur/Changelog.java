@@ -1,4 +1,4 @@
-// Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
+// Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,10 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.2.3.0", "29", "20.12.2026", "Alpha",
+                    "neu|Löschen-Taste halten löscht Wort für Wort",
+                    "neu|Eigene Tastaturhöhe im Querformat (60–130 %, Standard 80 %)",
+                    "intern|Signatur-Schlüssel im Projekt gesichert, Updates klappen auch von einem neuen PC aus"},
             {"0.2.2.0", "28", "20.12.2026", "Alpha",
                     "besser|Update über den Browser: «Herunterladen» öffnet die APK im Browser, Android installiert sie",
                     "intern|Berechtigung «Apps installieren» entfernt (Google Play Protect hatte das Update blockiert)"},
