@@ -1,8 +1,15 @@
-Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
+Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** ALPHA **
+
+v0.2.2.0 · Build 28 · 20.12.2026 --:--
+- besser: Update über den Browser (Housi): «Herunterladen» öffnet die APK von GitHub im Browser,
+  danach Datei antippen, Android installiert sie
+- intern: Berechtigung «Apps installieren» (REQUEST_INSTALL_PACKAGES), eigener Download, Prüfsumme und
+  PackageInstaller entfernt. Google Play Protect hatte Build 27 als «schädliche App» blockiert
+  (Tastatur + Internet + Apps installieren). Tipps und Rechtstexte angepasst
 
 v0.2.1.1 · Build 27 · 20.12.2026 --:--
 - intern: Code aufgeräumt (Housi): Reste der entfernten Werkzeugleiste (Kopieren, Einfügen, Ausschneiden,

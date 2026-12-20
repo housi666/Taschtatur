@@ -1,4 +1,4 @@
-Taschtatur v0.2.1.1 · Build 27 · 2026-12-20 · Alpha
+Taschtatur v0.2.2.0 · Build 28 · 2026-12-20 · Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -136,6 +136,7 @@ ZUKUNFT
 ERLEDIGT
 ==================================================
 Gross:
+- 20.12.2026 v0.2.2.0: Update über den Browser, Berechtigung «Apps installieren» entfernt (Play Protect, Housi)
 - 20.12.2026 v0.2.1.1: Code aufgeräumt, Reste der Werkzeugleiste und unbenutzte Funktionen entfernt (Housi)
 - 05.12.2026 v0.2.1.0: Eigene Designs, Sichern/Wiederherstellen, alte GitHub-Releases automatisch löschen (Ideen 11, 13, 14)
 - 04.12.2026 v0.2.0.0: Phasenwechsel zu Alpha (Housi)

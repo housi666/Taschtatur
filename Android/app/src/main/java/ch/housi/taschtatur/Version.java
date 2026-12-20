@@ -1,4 +1,4 @@
-// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
+// Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
 package ch.housi.taschtatur;
 
 /**
@@ -7,8 +7,8 @@ package ch.housi.taschtatur;
  * Die ersten zwei Zahlen bestimmt Housi, die letzten zwei zaehlt Claude.
  */
 public final class Version {
-    public static final String VERSION = "0.2.1.1";
-    public static final int BUILD = 27;
+    public static final String VERSION = "0.2.2.0";
+    public static final int BUILD = 28;
     public static final String PHASE = "Alpha";
 
     private Version() { }

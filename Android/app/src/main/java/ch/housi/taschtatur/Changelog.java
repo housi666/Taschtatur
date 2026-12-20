@@ -1,4 +1,4 @@
-// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
+// Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,9 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.2.2.0", "28", "20.12.2026", "Alpha",
+                    "besser|Update über den Browser: «Herunterladen» öffnet die APK im Browser, Android installiert sie",
+                    "intern|Berechtigung «Apps installieren» entfernt (Google Play Protect hatte das Update blockiert)"},
             {"0.2.1.1", "27", "20.12.2026", "Alpha",
                     "intern|Aufgeräumt: Reste der entfernten Werkzeugleiste (Kopieren, Einfügen, Ausschneiden, Alles markieren, Rückgängig, Tab) und unbenutzte Funktionen entfernt"},
             {"0.2.1.0", "26", "05.12.2026", "Alpha",

@@ -1,4 +1,4 @@
-// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
+// Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
 package ch.housi.taschtatur;
 
 /**
@@ -25,8 +25,8 @@ public final class Rechtstexte {
                                     + "deine IP-Adresse und die Version von Taschtatur. Es gilt der Datenschutz von GitHub. "
                                     + "Geprüft wird nur auf Knopfdruck oder, wenn eingeschaltet, beim Öffnen der App."},
                     {"⚙", "Berechtigungen",
-                            "Vibration (Tastenvibration), Internet (nur Update-Prüfung) und Apps installieren "
-                                    + "(nur für Updates von Taschtatur, Android fragt jedes Mal nach)."},
+                            "Nur Vibration (Tastenvibration) und Internet (nur Update-Prüfung). Taschtatur installiert nichts selbst: "
+                                    + "Updates lädt der Browser, Android installiert sie."},
                     {"@", "Kontakt",
                             "Fragen zum Datenschutz: Housi auf Instagram oder TikTok, @housi_666."},
             },

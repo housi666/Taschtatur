@@ -1,4 +1,4 @@
-// Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
+// Taschtatur v0.2.2.0 · Build 28 · 2026-12-20
 package ch.housi.taschtatur;
 
 /** Inhalt des Tipps-Fensters (P19: Kategorien, zuerst Allgemein). */
@@ -13,8 +13,8 @@ public final class Tipps {
             { // Allgemein
                     {"✕", "Was du tippst, bleibt hier", "Taschtatur sendet nichts von dem, was du tippst. Internet braucht sie nur, um auf Knopfdruck bei GitHub nach Updates zu suchen."},
                     {"✦", "Ohne Werbung, ohne Konto", "Keine Anzeigen, keine Anmeldung, keine Daten an Dritte."},
-                    {"↻", "Updates", "Einstellungen → Update → «Nach Updates suchen». Quelle ist das neueste Release auf github.com/housi666/Taschtatur. Nie automatisch laden oder installieren; vor dem Installieren wird die Prüfsumme (SHA-256) kontrolliert. «Automatisch prüfen» sucht beim Öffnen der App. Deine Einstellungen bleiben."},
-                    {"⚠", "Erstes Update", "Android fragt einmal, ob Taschtatur Apps installieren darf («Installieren erlauben»). Google Play Protect kennt die App nicht und empfiehlt einen Scan – «Scan app» ist der sichere Weg."},
+                    {"↻", "Updates", "Einstellungen → Update → «Nach Updates suchen». Quelle ist das neueste Release auf github.com/housi666/Taschtatur. «Herunterladen» öffnet die APK im Browser. Ist der Download fertig, die Datei antippen und installieren. «Automatisch prüfen» sucht beim Öffnen der App. Deine Einstellungen bleiben."},
+                    {"⚠", "Erstes Update", "Android fragt einmal, ob der Browser Apps installieren darf. Google Play Protect kennt Taschtatur nicht und warnt oder empfiehlt einen Scan, weil sie nicht aus dem Play Store kommt."},
                     {"◎", "Mit KI erstellt", "Taschtatur ist von Housi, programmiert mit Claude (KI)."},
                     {"§", "Rechtstexte", "Datenschutz, Nutzung und Schriften (Hypik, Inter) stehen unter Hilfe → Rechtstexte."},
             },
