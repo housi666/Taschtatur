@@ -1,4 +1,4 @@
-// Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
+// Taschtatur v0.2.4.0 · Build 30 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -173,7 +173,8 @@ public class SettingsActivity extends Activity {
         col.addView(fuss, flp);
 
         setContentView(sv);
-        if (Prefs.get(this).getBoolean(K_UPDATE_AUTO, false)) Updater.get(this).pruefen();
+        if (Updater.AKTION_STATUS.equals(getIntent().getAction())) Updater.get(this).statusAuswerten(this, getIntent());
+        else if (Prefs.get(this).getBoolean(K_UPDATE_AUTO, false)) Updater.get(this).pruefen();
     }
 
     private static final int RC_SICHERN = 41, RC_LADEN = 42;
@@ -218,6 +219,12 @@ public class SettingsActivity extends Activity {
     }
 
     @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (Updater.AKTION_STATUS.equals(i.getAction())) Updater.get(this).statusAuswerten(this, i);
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         zeigeStatus();
@@ -234,15 +241,23 @@ public class SettingsActivity extends Activity {
     // ------------------------------------------------------------------ Update (P29)
 
     private static final String K_UPDATE_AUTO = "update_auto";
-    // Funktionsfarben wie Lyricster: pruefen blau, laden pink
-    private static final int F_PRUEFEN = 0xFF4D8DFF, F_LADEN = 0xFFFF2D78;
+    // Funktionsfarben wie Lyricster: pruefen blau, laden pink, abbrechen rot, installieren gruen
+    private static final int F_PRUEFEN = 0xFF4D8DFF, F_LADEN = 0xFFFF2D78, F_ABBRECHEN = 0xFFFF4D4D,
+            F_INSTALLIEREN = 0xFF2EE66B;
     private TextView updateText;
+    private android.widget.ProgressBar updateBalken;
     private LinearLayout updateKnoepfe;
 
     private void baueUpdate(LinearLayout col) {
         updateText = text("", 14, C_TEXT, false);
         updateText.setLineSpacing(0, 1.25f);
         col.addView(updateText);
+        updateBalken = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        updateBalken.setMax(1000);
+        updateBalken.setProgressTintList(android.content.res.ColorStateList.valueOf(GlanzKnopf.AKZENT));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, px(10));
+        blp.topMargin = px(8);
+        col.addView(updateBalken, blp);
         updateKnoepfe = new LinearLayout(this);
         updateKnoepfe.setOrientation(LinearLayout.VERTICAL);
         col.addView(updateKnoepfe, new LinearLayout.LayoutParams(-1, -2));
@@ -256,13 +271,32 @@ public class SettingsActivity extends Activity {
         Updater u = Updater.get(this);
         String t = u.meldung.isEmpty() ? "Installiert: v" + Version.VERSION + " · Build " + Version.BUILD : u.meldung;
         updateText.setText(t);
+        boolean laedt = u.phase == Updater.Phase.LAEDT || u.phase == Updater.Phase.PRUEFSUMME;
+        updateBalken.setVisibility(laedt ? View.VISIBLE : View.GONE);
+        if (u.groesse > 0) updateBalken.setProgress((int) (1000 * u.geladen / u.groesse));
+        updateBalken.setIndeterminate(u.phase == Updater.Phase.PRUEFSUMME || u.groesse <= 0);
+        if (laedt && u.groesse > 0) {
+            updateText.setText(t + "\n" + (u.geladen / 1024) + " von " + (u.groesse / 1024) + " KB");
+        }
 
         updateKnoepfe.removeAllViews();
         switch (u.phase) {
+            case LAEDT:
+                knopf(updateKnoepfe, "Abbrechen", F_ABBRECHEN).setOnClickListener(v -> u.abbrechen());
+                break;
             case PRUEFT:
+            case PRUEFSUMME:
                 break;
             case VERFUEGBAR:
-                knopf(updateKnoepfe, "Herunterladen (v" + u.version + ")", F_LADEN).setOnClickListener(v -> u.imBrowserLaden(this));
+                knopf(updateKnoepfe, "Herunterladen (v" + u.version + ")", F_LADEN).setOnClickListener(v -> u.laden());
+                break;
+            case BEREIT:
+                if (!u.darfInstallieren()) {
+                    updateText.setText(t + "\nZuerst erlauben: Taschtatur darf Apps installieren (nur für Updates).");
+                    knopf(updateKnoepfe, "Installieren erlauben", F_INSTALLIEREN).setOnClickListener(v -> u.erlaubnisOeffnen(this));
+                } else {
+                    knopf(updateKnoepfe, "Installieren", F_INSTALLIEREN).setOnClickListener(v -> u.installieren(this));
+                }
                 break;
             default:
                 knopf(updateKnoepfe, "Nach Updates suchen", F_PRUEFEN).setOnClickListener(v -> u.pruefen());

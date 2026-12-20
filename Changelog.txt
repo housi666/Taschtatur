@@ -1,8 +1,14 @@
-Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
+Taschtatur v0.2.4.0 · Build 30 · 2026-12-20
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** ALPHA **
+
+v0.2.4.0 · Build 30 · 20.12.2026 --:--
+- besser: Update wieder direkt in der App (Housi): Herunterladen mit Fortschritt, Prüfsumme SHA-256,
+  Installieren. Der Umweg über den Browser (seit v0.2.2.0) brachte nur mehr Klicks, die Prüfung von
+  Play Protect kommt so oder so. Berechtigung «Apps installieren» wieder drin
+- besser: Tipp «Play Protect»: bei «Schädliche App blockiert» unter «Weitere Details» trotzdem installieren
 
 v0.2.3.0 · Build 29 · 20.12.2026 --:--
 - neu: Löschen-Taste halten löscht Wort für Wort (ein Wort alle 0,25 s); antippen löscht weiter ein Zeichen (Housi)

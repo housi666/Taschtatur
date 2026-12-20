@@ -1,4 +1,4 @@
-// Taschtatur v0.2.3.0 · Build 29 · 2026-12-20
+// Taschtatur v0.2.4.0 · Build 30 · 2026-12-20
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,8 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.2.4.0", "30", "20.12.2026", "Alpha",
+                    "besser|Update wieder direkt in der App: Herunterladen, Prüfsumme, Installieren (ohne Umweg über den Browser)"},
             {"0.2.3.0", "29", "20.12.2026", "Alpha",
                     "neu|Löschen-Taste halten löscht Wort für Wort",
                     "neu|Eigene Tastaturhöhe im Querformat (60–130 %, Standard 80 %)",

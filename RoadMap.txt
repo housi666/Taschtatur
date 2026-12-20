@@ -1,4 +1,4 @@
-Taschtatur v0.2.3.0 · Build 29 · 2026-12-20 · Alpha
+Taschtatur v0.2.4.0 · Build 30 · 2026-12-20 · Alpha
 Projektordner: Desktop\Claude\Taschtatur
 Legende: [ ] offen · [x] erledigt · (C) = von Claude ergänzt
 
@@ -138,6 +138,7 @@ ZUKUNFT
 ERLEDIGT
 ==================================================
 Gross:
+- 20.12.2026 v0.2.4.0: Update wieder direkt in der App, Browser-Umweg entfernt (Housi)
 - 20.12.2026 v0.2.3.0: Löschen halten = wortweise, Tastaturhöhe quer, Signatur-Schlüssel gesichert (Ideen 7, 8)
 - 20.12.2026 XCover7: Build 28 per Browser installiert, Play Protect «anscheinend sicher», bleibt Standard-Tastatur (Housi)
 - 20.12.2026 v0.2.2.0: Update über den Browser, Berechtigung «Apps installieren» entfernt (Play Protect, Housi)

@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Taschtatur v0.2.2.0 · Build 28 · 2026-12-20 -->
+<!-- Taschtatur v0.2.4.0 · Build 30 · 2026-12-20 -->
 <!-- Internet nur fuer die Update-Pruefung bei GitHub (P29, Entscheid Housi 01.12.2026, ersetzt F8). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:allowBackup="true"
