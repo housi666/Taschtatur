@@ -1,4 +1,4 @@
-// Taschtatur v0.1.1.2 · Build 9 · 2026-12-01
+// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.animation.ValueAnimator;
@@ -37,7 +37,7 @@ public class Glanz extends Drawable {
     private int farbe;
     private float radius;
     private boolean gedrueckt;
-    private int randFarbeGedrueckt = GlanzKnopf.AKZENT;
+    private final int randFarbeGedrueckt = GlanzKnopf.AKZENT;
 
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint spiegel = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -64,8 +64,6 @@ public class Glanz extends Drawable {
     public void setFarbe(int f) { farbe = f; letzteHoehe = -1; invalidateSelf(); }
 
     public void setGedrueckt(boolean g) { gedrueckt = g; invalidateSelf(); }
-
-    public void setRandGedrueckt(int f) { randFarbeGedrueckt = f; }
 
     static int mische(int a, int b, float t) {
         return Color.rgb(

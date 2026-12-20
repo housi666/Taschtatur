@@ -1,4 +1,4 @@
-// Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
+// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.app.Activity;
@@ -22,9 +22,7 @@ import android.widget.TextView;
 /** Eigene Fenster im Taschtatur-Design: Tipps, Changelog, Support. */
 public final class Fenster {
 
-    static final int C_PANEL = 0xFF15161C;
     static final int C_KARTE = 0xFF1D1E26;
-    static final int C_RAND = 0xFF2A2B35;
     static final int C_TEXT = 0xFFF2F3F7;
     static final int C_TEXT2 = 0xFFB8BAC4;
     static final int C_GEDAEMPFT = 0xFF6B6E7B;

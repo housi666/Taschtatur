@@ -1,4 +1,4 @@
-// Taschtatur v0.2.0.1 · Build 24 · 2026-12-04
+// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -15,8 +15,6 @@ public final class Emojis {
     private Emojis() { }
 
     public static final String[] SYMBOLE = {"⭐", "🕘", "😀", "👋", "👩", "❤️", "🐶", "🍔", "🚗", "⚽", "💡", "✅", "🏁"};
-    public static final String[] NAMEN = {"Favoriten", "Zuletzt", "Smileys", "Gesten", "Frauen", "Herzen", "Tiere", "Essen",
-            "Reisen", "Aktivität", "Objekte", "Symbole", "Flaggen"};
 
     // Hautfarben: hell und mittelhell (Fitzpatrick 1–2 und 3), Wunsch Housi 03.12.2026
     private static final String HELL = "🏻", MITTELHELL = "🏼";

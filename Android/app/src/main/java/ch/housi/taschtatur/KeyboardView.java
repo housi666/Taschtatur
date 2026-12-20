@@ -1,4 +1,4 @@
-// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
+// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -42,17 +42,14 @@ public class KeyboardView extends View {
         void onEnter();
         void onHinweis(String text);
         void onFeedback(int type);
-        /** Werkzeugleiste und Pfeilreihe (K_KOPIEREN … K_RECHTS). */
+        /** Pfeilreihe (K_EINST … K_RECHTS). */
         void onAktion(int type);
     }
 
     public static final int K_CHAR = 0, K_SHIFT = 1, K_DEL = 2, K_ENTER = 3, K_SPACE = 4, K_SYM = 5, K_EMOJI = 6,
             K_ABC = 7, K_SEITE = 8, K_TAB = 9, K_ZAHL = 10;
-    // Werkzeugleiste
-    public static final int K_KOPIEREN = 11, K_EINFUEGEN = 12, K_AUSSCHNEIDEN = 13, K_ALLES = 14, K_RUECK = 15,
-            K_EINST = 16, K_PFEILREIHE = 17;
     // Pfeilreihe
-    public static final int K_TABT = 18, K_HOCH = 19, K_RUNTER = 20, K_LINKS = 21, K_RECHTS = 22;
+    public static final int K_EINST = 16, K_HOCH = 19, K_RUNTER = 20, K_LINKS = 21, K_RECHTS = 22;
 
     private static final float PFEIL_DP = 40f;
     private static final float EMOJI_GROSS = 1.85f;  // ganz aufgeklappt: so viel hoeher
@@ -252,8 +249,6 @@ public class KeyboardView extends View {
         invalidate();
     }
 
-    public Design getDesign() { return design; }
-
     private void baueShader() {
         int w = getWidth(), h = getHeight();
         if (w == 0) w = getResources().getDisplayMetrics().widthPixels;
@@ -438,12 +433,6 @@ public class KeyboardView extends View {
         return k;
     }
 
-    private static Key nr(String s) {
-        Key k = ch(s, 1);
-        k.zahl = true;
-        return k;
-    }
-
     private static Key ch(String label, float units, String... alts) {
         Key k = new Key();
         k.type = K_CHAR;
@@ -471,8 +460,6 @@ public class KeyboardView extends View {
     private float oben() { return pfeilreihe ? PFEIL_DP * dp : 0; }
 
     /** Normale Reihenhoehe (Buchstaben). */
-    private float normReihe() { return reiheDp() * dp; }
-
     @Override
     protected void onMeasure(int wSpec, int hSpec) {
         int w = MeasureSpec.getSize(wSpec);
@@ -702,8 +689,7 @@ public class KeyboardView extends View {
                     text.setTextSize(old);
                 }
                 break;
-            case K_KOPIEREN: case K_EINFUEGEN: case K_AUSSCHNEIDEN: case K_ALLES: case K_RUECK: case K_EINST:
-            case K_PFEILREIHE: case K_TABT: case K_HOCH: case K_RUNTER: case K_LINKS: case K_RECHTS:
+            case K_EINST: case K_HOCH: case K_RUNTER: case K_LINKS: case K_RECHTS:
                 drawWerkzeug(c, k.type, cx, cy, Math.min(k.r.height(), k.r.width()) * 0.30f);
                 break;
             case K_ZAHL: { // zweizeilig «12 / 34» wie die alte Tastatur
@@ -831,55 +817,10 @@ public class KeyboardView extends View {
         icon.setAlpha(255);
     }
 
-    /** Symbole der Werkzeugleiste und Pfeilreihe (gezeichnet, keine Bilddateien). */
+    /** Symbole der Pfeilreihe (gezeichnet, keine Bilddateien). */
     private void drawWerkzeug(Canvas c, int typ, float cx, float cy, float s) {
         iconStil(Paint.Style.STROKE, 1.8f);
         switch (typ) {
-            case K_KOPIEREN: // zwei Blaetter
-                tmp.set(cx - s * 0.9f, cy - s * 0.5f, cx + s * 0.4f, cy + s);
-                c.drawRoundRect(tmp, s * 0.15f, s * 0.15f, icon);
-                path.reset();
-                path.moveTo(cx - s * 0.4f, cy - s * 0.85f);
-                path.lineTo(cx - s * 0.4f, cy - s);
-                path.lineTo(cx + s * 0.9f, cy - s);
-                path.lineTo(cx + s * 0.9f, cy + s * 0.5f);
-                path.lineTo(cx + s * 0.6f, cy + s * 0.5f);
-                c.drawPath(path, icon);
-                break;
-            case K_EINFUEGEN: // Klemmbrett
-                tmp.set(cx - s * 0.8f, cy - s * 0.75f, cx + s * 0.8f, cy + s);
-                c.drawRoundRect(tmp, s * 0.15f, s * 0.15f, icon);
-                tmp.set(cx - s * 0.4f, cy - s, cx + s * 0.4f, cy - s * 0.55f);
-                c.drawRoundRect(tmp, s * 0.1f, s * 0.1f, icon);
-                c.drawLine(cx - s * 0.45f, cy, cx + s * 0.45f, cy, icon);
-                c.drawLine(cx - s * 0.45f, cy + s * 0.45f, cx + s * 0.45f, cy + s * 0.45f, icon);
-                break;
-            case K_AUSSCHNEIDEN: // Schere
-                c.drawCircle(cx - s * 0.5f, cy + s * 0.65f, s * 0.32f, icon);
-                c.drawCircle(cx + s * 0.5f, cy + s * 0.65f, s * 0.32f, icon);
-                c.drawLine(cx - s * 0.3f, cy + s * 0.4f, cx + s * 0.6f, cy - s, icon);
-                c.drawLine(cx + s * 0.3f, cy + s * 0.4f, cx - s * 0.6f, cy - s, icon);
-                break;
-            case K_ALLES: { // gestrichelter Rahmen mit A
-                icon.setPathEffect(new android.graphics.DashPathEffect(new float[]{s * 0.25f, s * 0.18f}, 0));
-                tmp.set(cx - s, cy - s * 0.85f, cx + s, cy + s * 0.85f);
-                c.drawRect(tmp, icon);
-                icon.setPathEffect(null);
-                float old = text.getTextSize();
-                text.setTextSize(s * 1.1f);
-                drawCentered(c, "A", cx, cy, text);
-                text.setTextSize(old);
-                break;
-            }
-            case K_RUECK: // gebogener Pfeil nach links
-                tmp.set(cx - s * 0.7f, cy - s * 0.55f, cx + s * 0.9f, cy + s * 0.95f);
-                c.drawArc(tmp, 200, 230, false, icon);
-                path.reset();
-                path.moveTo(cx - s * 0.95f, cy - s * 0.55f);
-                path.lineTo(cx - s * 0.6f, cy + s * 0.05f);
-                path.lineTo(cx - s * 0.05f, cy - s * 0.35f);
-                c.drawPath(path, icon);
-                break;
             case K_EINST: { // Zahnrad
                 float r1 = s * 0.42f, r2 = s * 0.72f, r3 = s;
                 c.drawCircle(cx, cy, r1, icon);
@@ -894,19 +835,6 @@ public class KeyboardView extends View {
                 icon.setStrokeCap(Paint.Cap.ROUND);
                 break;
             }
-            case K_PFEILREIHE: { // ^ = Pfeilreihe zuklappen, v = aufklappen
-                float d = pfeilreihe ? -1 : 1;
-                path.reset();
-                path.moveTo(cx - s * 0.8f, cy - d * s * 0.35f);
-                path.lineTo(cx, cy + d * s * 0.45f);
-                path.lineTo(cx + s * 0.8f, cy - d * s * 0.35f);
-                c.drawPath(path, icon);
-                break;
-            }
-            case K_TABT: // Pfeil nach rechts mit Strich
-                drawPfeil(c, cx - s * 0.2f, cy, s * 0.8f, 0);
-                c.drawLine(cx + s * 0.75f, cy - s * 0.6f, cx + s * 0.75f, cy + s * 0.6f, icon);
-                break;
             case K_HOCH: drawPfeil(c, cx, cy, s, 3); break;
             case K_RUNTER: drawPfeil(c, cx, cy, s, 1); break;
             case K_LINKS: drawPfeil(c, cx, cy, s, 2); break;
@@ -1330,8 +1258,7 @@ public class KeyboardView extends View {
                 baueSym3();
                 invalidate();
                 return;
-            case K_KOPIEREN: case K_EINFUEGEN: case K_AUSSCHNEIDEN: case K_ALLES: case K_RUECK: case K_EINST:
-            case K_TABT:
+            case K_EINST:
                 if (listener != null) listener.onAktion(k.type);
                 return;
             default:

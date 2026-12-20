@@ -1,4 +1,4 @@
-// Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
+// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
 package ch.housi.taschtatur;
 
 /** Changelog fuer das Changelog-Fenster (E14). Neueste Version zuerst. Typen: neu, besser, fix, intern. */
@@ -8,6 +8,8 @@ public final class Changelog {
 
     /** Je Eintrag: Version, Build, Datum, Phase, danach Zeilen "typ|Text". */
     public static final String[][] EINTRAEGE = {
+            {"0.2.1.1", "27", "20.12.2026", "Alpha",
+                    "intern|Aufgeräumt: Reste der entfernten Werkzeugleiste (Kopieren, Einfügen, Ausschneiden, Alles markieren, Rückgängig, Tab) und unbenutzte Funktionen entfernt"},
             {"0.2.1.0", "26", "05.12.2026", "Alpha",
                     "neu|Eigene Designs: unter Vorlagen mit «+ Speichern» unter einem Namen sichern, lange drücken zum Löschen",
                     "neu|Sichern und Wiederherstellen: alle Einstellungen als Datei ablegen und wieder einlesen",

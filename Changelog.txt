@@ -1,8 +1,13 @@
-Taschtatur v0.2.1.0 · Build 26 · 2026-12-05
+Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
 Changelog Taschtatur
 Neueste Version zuerst. Zeiten = Schweizer Zeit
 
 ** ALPHA **
+
+v0.2.1.1 · Build 27 · 20.12.2026 --:--
+- intern: Code aufgeräumt (Housi): Reste der entfernten Werkzeugleiste (Kopieren, Einfügen, Ausschneiden,
+  Alles markieren, Rückgängig, Tab samt Symbolen) und unbenutzte Methoden und Konstanten entfernt
+  (getDesign, normReihe, nr, setRandGedrueckt, tonWieHandy, Emoji-NAMEN, Version.DATUM, drei Farbkonstanten)
 
 v0.2.1.0 · Build 26 · 05.12.2026 --:--
 - neu: Eigene Designs: unter Design → Vorlagen mit «+ Speichern» unter einem Namen sichern;

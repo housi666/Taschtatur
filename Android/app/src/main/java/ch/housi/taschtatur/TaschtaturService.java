@@ -1,4 +1,4 @@
-// Taschtatur v0.2.0.2 · Build 25 · 2026-12-04
+// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -180,27 +180,10 @@ public class TaschtaturService extends InputMethodService implements KeyboardVie
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
     }
 
-    /** Werkzeugleiste und Pfeilreihe. */
+    /** Pfeilreihe: Zahnrad und Pfeiltasten. */
     @Override
     public void onAktion(int type) {
-        InputConnection ic = getCurrentInputConnection();
         switch (type) {
-            case KeyboardView.K_KOPIEREN:
-                if (ic != null) ic.performContextMenuAction(android.R.id.copy);
-                break;
-            case KeyboardView.K_EINFUEGEN:
-                if (ic != null) ic.performContextMenuAction(android.R.id.paste);
-                break;
-            case KeyboardView.K_AUSSCHNEIDEN:
-                if (ic != null) ic.performContextMenuAction(android.R.id.cut);
-                break;
-            case KeyboardView.K_ALLES:
-                if (ic != null) ic.performContextMenuAction(android.R.id.selectAll);
-                break;
-            case KeyboardView.K_RUECK:
-                // Rueckgaengig des Textfelds selbst; falls das Feld das nicht kennt: Strg+Z
-                if (ic != null && !ic.performContextMenuAction(android.R.id.undo)) strgZ(ic);
-                break;
             case KeyboardView.K_EINST: {
                 Intent i = new Intent(this, SettingsActivity.class);
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -208,19 +191,12 @@ public class TaschtaturService extends InputMethodService implements KeyboardVie
                 requestHideSelf(0);
                 break;
             }
-            case KeyboardView.K_TABT: sendDownUpKeyEvents(KeyEvent.KEYCODE_TAB); break;
             case KeyboardView.K_HOCH: sendDownUpKeyEvents(KeyEvent.KEYCODE_DPAD_UP); break;
             case KeyboardView.K_RUNTER: sendDownUpKeyEvents(KeyEvent.KEYCODE_DPAD_DOWN); break;
             case KeyboardView.K_LINKS: sendDownUpKeyEvents(KeyEvent.KEYCODE_DPAD_LEFT); break;
             case KeyboardView.K_RECHTS: sendDownUpKeyEvents(KeyEvent.KEYCODE_DPAD_RIGHT); break;
             default:
         }
-    }
-
-    private static void strgZ(InputConnection ic) {
-        long t = android.os.SystemClock.uptimeMillis();
-        ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_Z, 0, KeyEvent.META_CTRL_ON));
-        ic.sendKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_Z, 0, KeyEvent.META_CTRL_ON));
     }
 
     @Override

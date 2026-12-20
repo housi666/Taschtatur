@@ -1,4 +1,4 @@
-// Taschtatur v0.1.8.0 · Build 22 · 2026-12-03
+// Taschtatur v0.2.1.1 · Build 27 · 2026-12-20
 package ch.housi.taschtatur;
 
 import android.content.Context;
@@ -65,10 +65,5 @@ public final class Prefs {
     /** Einstellungen → Töne und Vibration → Systemvibration: Vibration bei Berührung. */
     public static boolean handyVibration(Context c) {
         return Settings.System.getInt(c.getContentResolver(), Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) != 0;
-    }
-
-    /** Soll bei "Wie Handy" ein Ton kommen? */
-    public static boolean tonWieHandy(Context c) {
-        return handyBeruehrungstoene(c) && !handyLautlos(c);
     }
 }
